@@ -676,9 +676,6 @@
     "2032": [
       "damage"
     ],
-    "2034": [
-      "cc"
-    ],
     "2043": [
       "heal"
     ],
@@ -821,22 +818,12 @@
       "support",
       "range"
     ],
-    "2134": [
-      "ability_haste",
-      "ult",
-      "ms"
-    ],
     "2135": [
       "ms"
     ],
     "2136": [
       "damage",
       "stack"
-    ],
-    "2137": [
-      "shield",
-      "support",
-      "ms"
     ],
     "2138": [
       "resist"
@@ -1021,6 +1008,22 @@
       "shield",
       "heal",
       "support"
+    ],
+    "3262": [
+      "tank",
+      "ap",
+      "auto_cast",
+      "heal"
+    ],
+    "3263": [
+      "resist",
+      "tank"
+    ],
+    "3264": [
+      "resist"
+    ],
+    "3265": [
+      "resist"
     ],
     "7001": [
       "item",

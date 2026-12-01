@@ -22,7 +22,17 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ],
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    },
    {
     "id": "Annie-aptank",
@@ -42,7 +52,13 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ]
+    }
    },
    {
     "id": "Annie-mage",
@@ -64,7 +80,17 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ],
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    }
   ]
  },
@@ -92,7 +118,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Olaf-tank",
@@ -113,7 +140,8 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Olaf-fighter",
@@ -133,7 +161,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -159,7 +188,13 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ]
+    }
    },
    {
     "id": "Galio-burst",
@@ -180,7 +215,17 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ],
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    }
   ]
  },
@@ -208,7 +253,8 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "TwistedFate-onhit",
@@ -228,7 +274,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "TwistedFate-aponhit",
@@ -247,7 +294,8 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -275,7 +323,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "XinZhao-fighter",
@@ -295,7 +344,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "XinZhao-crit",
@@ -316,7 +366,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -343,7 +394,13 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ]
+    }
    },
    {
     "id": "Urgot-tank",
@@ -364,7 +421,13 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ]
+    }
    }
   ]
  },
@@ -391,7 +454,8 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Leblanc-mage",
@@ -413,7 +477,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    }
   ]
  },
@@ -443,7 +513,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    },
    {
     "id": "Vladimir-burst",
@@ -464,7 +540,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    }
   ]
  },
@@ -492,7 +574,17 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ],
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    },
    {
     "id": "FiddleSticks-burst",
@@ -513,7 +605,17 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ],
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    },
    {
     "id": "FiddleSticks-aptank",
@@ -533,7 +635,13 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ]
+    }
    }
   ]
  },
@@ -559,7 +667,17 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ],
+     "3036": [
+      "피해 스킬 2개를 연달아 맞히기 어려워요",
+      "Hard to land two damaging abilities"
+     ]
+    }
    },
    {
     "id": "Kayle-onhit",
@@ -579,7 +697,17 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ],
+     "3036": [
+      "피해 스킬 2개를 연달아 맞히기 어려워요",
+      "Hard to land two damaging abilities"
+     ]
+    }
    }
   ]
  },
@@ -606,7 +734,13 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {
+     "3036": [
+      "피해 스킬 2개를 연달아 맞히기 어려워요",
+      "Hard to land two damaging abilities"
+     ]
+    }
    },
    {
     "id": "MasterYi-crit",
@@ -627,7 +761,13 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {
+     "3036": [
+      "피해 스킬 2개를 연달아 맞히기 어려워요",
+      "Hard to land two damaging abilities"
+     ]
+    }
    },
    {
     "id": "MasterYi-onhit",
@@ -647,7 +787,13 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {
+     "3036": [
+      "피해 스킬 2개를 연달아 맞히기 어려워요",
+      "Hard to land two damaging abilities"
+     ]
+    }
    }
   ]
  },
@@ -675,7 +821,8 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Alistar-aptank",
@@ -695,7 +842,8 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -724,7 +872,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    },
    {
     "id": "Ryze-aptank",
@@ -744,7 +898,8 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -771,7 +926,13 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ]
+    }
    },
    {
     "id": "Sion-lethality",
@@ -792,7 +953,13 @@
     "avoidTags": [
      "ap",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ]
+    }
    }
   ]
  },
@@ -820,7 +987,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Sivir-lethality",
@@ -841,7 +1009,8 @@
     "avoidTags": [
      "ap",
      "crit"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -869,7 +1038,21 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ],
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ],
+     "3036": [
+      "피해 스킬 2개를 연달아 맞히기 어려워요",
+      "Hard to land two damaging abilities"
+     ]
+    }
    },
    {
     "id": "Soraka-mage",
@@ -891,7 +1074,21 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ],
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ],
+     "3036": [
+      "피해 스킬 2개를 연달아 맞히기 어려워요",
+      "Hard to land two damaging abilities"
+     ]
+    }
    }
   ]
  },
@@ -917,7 +1114,8 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Teemo-onhit",
@@ -937,7 +1135,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Teemo-mage",
@@ -959,7 +1158,8 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -986,7 +1186,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Tristana-lethality",
@@ -1007,7 +1208,8 @@
     "avoidTags": [
      "ap",
      "crit"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Tristana-burst",
@@ -1028,7 +1230,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    }
   ]
  },
@@ -1054,7 +1262,13 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ]
+    }
    },
    {
     "id": "Warwick-tank",
@@ -1075,7 +1289,13 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ]
+    }
    }
   ]
  },
@@ -1101,7 +1321,13 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ]
+    }
    },
    {
     "id": "Nunu-burst",
@@ -1122,7 +1348,17 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ],
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    }
   ]
  },
@@ -1150,7 +1386,13 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ]
+    }
    },
    {
     "id": "MissFortune-lethality",
@@ -1172,7 +1414,13 @@
     "avoidTags": [
      "ap",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ]
+    }
    }
   ]
  },
@@ -1200,7 +1448,13 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {
+     "3036": [
+      "피해 스킬 2개를 연달아 맞히기 어려워요",
+      "Hard to land two damaging abilities"
+     ]
+    }
    },
    {
     "id": "Ashe-onhit",
@@ -1220,7 +1474,13 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {
+     "3036": [
+      "피해 스킬 2개를 연달아 맞히기 어려워요",
+      "Hard to land two damaging abilities"
+     ]
+    }
    },
    {
     "id": "Ashe-apult",
@@ -1239,7 +1499,17 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ],
+     "3036": [
+      "피해 스킬 2개를 연달아 맞히기 어려워요",
+      "Hard to land two damaging abilities"
+     ]
+    }
    }
   ]
  },
@@ -1266,7 +1536,17 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ],
+     "3036": [
+      "피해 스킬 2개를 연달아 맞히기 어려워요",
+      "Hard to land two damaging abilities"
+     ]
+    }
    },
    {
     "id": "Tryndamere-bruiser",
@@ -1287,7 +1567,17 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ],
+     "3036": [
+      "피해 스킬 2개를 연달아 맞히기 어려워요",
+      "Hard to land two damaging abilities"
+     ]
+    }
    }
   ]
  },
@@ -1313,7 +1603,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Jax-aponhit",
@@ -1332,7 +1623,8 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Jax-bruiser",
@@ -1353,7 +1645,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -1382,7 +1675,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    },
    {
     "id": "Morgana-aptank",
@@ -1402,7 +1701,8 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Morgana-burst",
@@ -1423,7 +1723,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    }
   ]
  },
@@ -1451,7 +1757,17 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ],
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    },
    {
     "id": "Zilean-burst",
@@ -1472,7 +1788,17 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ],
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    },
    {
     "id": "Zilean-mage",
@@ -1494,7 +1820,17 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ],
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    }
   ]
  },
@@ -1521,7 +1857,8 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Singed-apbruiser",
@@ -1542,7 +1879,8 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -1569,7 +1907,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ]
+    }
    },
    {
     "id": "Evelynn-burst",
@@ -1590,7 +1934,17 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ],
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    }
   ]
  },
@@ -1618,7 +1972,13 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {
+     "3036": [
+      "피해 스킬 2개를 연달아 맞히기 어려워요",
+      "Hard to land two damaging abilities"
+     ]
+    }
    },
    {
     "id": "Twitch-aponhit",
@@ -1637,7 +1997,13 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {
+     "3036": [
+      "피해 스킬 2개를 연달아 맞히기 어려워요",
+      "Hard to land two damaging abilities"
+     ]
+    }
    },
    {
     "id": "Twitch-lethality",
@@ -1658,7 +2024,13 @@
     "avoidTags": [
      "ap",
      "crit"
-    ]
+    ],
+    "ban": {
+     "3036": [
+      "피해 스킬 2개를 연달아 맞히기 어려워요",
+      "Hard to land two damaging abilities"
+     ]
+    }
    }
   ]
  },
@@ -1687,7 +2059,21 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ],
+     "1113": [
+      "멀리서 맞힐 스킬이 없어요",
+      "No long-range hits to refund"
+     ],
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    },
    {
     "id": "Karthus-burst",
@@ -1708,7 +2094,21 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ],
+     "1113": [
+      "멀리서 맞힐 스킬이 없어요",
+      "No long-range hits to refund"
+     ],
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    },
    {
     "id": "Karthus-aptank",
@@ -1728,7 +2128,17 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ],
+     "1113": [
+      "멀리서 맞힐 스킬이 없어요",
+      "No long-range hits to refund"
+     ]
+    }
    }
   ]
  },
@@ -1757,7 +2167,13 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ]
+    }
    },
    {
     "id": "Chogath-burst",
@@ -1778,7 +2194,17 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ],
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    },
    {
     "id": "Chogath-aptank",
@@ -1798,7 +2224,13 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ]
+    }
    }
   ]
  },
@@ -1824,7 +2256,13 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ]
+    }
    },
    {
     "id": "Amumu-burst",
@@ -1845,7 +2283,17 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ],
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    }
   ]
  },
@@ -1873,7 +2321,13 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {
+     "3036": [
+      "피해 스킬 2개를 연달아 맞히기 어려워요",
+      "Hard to land two damaging abilities"
+     ]
+    }
    },
    {
     "id": "Rammus-aptank",
@@ -1893,7 +2347,13 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {
+     "3036": [
+      "피해 스킬 2개를 연달아 맞히기 어려워요",
+      "Hard to land two damaging abilities"
+     ]
+    }
    }
   ]
  },
@@ -1921,7 +2381,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    },
    {
     "id": "Anivia-aptank",
@@ -1941,7 +2407,8 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -1968,7 +2435,8 @@
     "avoidTags": [
      "ap",
      "crit"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Shaco-mage",
@@ -1991,7 +2459,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    },
    {
     "id": "Shaco-crit",
@@ -2012,7 +2486,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -2039,7 +2514,8 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "DrMundo-bruiser",
@@ -2060,7 +2536,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -2088,7 +2565,21 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ],
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ],
+     "3036": [
+      "피해 스킬 2개를 연달아 맞히기 어려워요",
+      "Hard to land two damaging abilities"
+     ]
+    }
    },
    {
     "id": "Sona-mage",
@@ -2110,7 +2601,21 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ],
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ],
+     "3036": [
+      "피해 스킬 2개를 연달아 맞히기 어려워요",
+      "Hard to land two damaging abilities"
+     ]
+    }
    },
    {
     "id": "Sona-aponhit",
@@ -2129,7 +2634,17 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ],
+     "3036": [
+      "피해 스킬 2개를 연달아 맞히기 어려워요",
+      "Hard to land two damaging abilities"
+     ]
+    }
    }
   ]
  },
@@ -2157,7 +2672,8 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Kassadin-mage",
@@ -2179,7 +2695,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    }
   ]
  },
@@ -2206,7 +2728,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Irelia-bruiser",
@@ -2227,7 +2750,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -2255,7 +2779,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    },
    {
     "id": "Janna-mage",
@@ -2277,7 +2807,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    }
   ]
  },
@@ -2305,7 +2841,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Gangplank-apult",
@@ -2324,7 +2861,17 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ],
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    },
    {
     "id": "Gangplank-lethality",
@@ -2345,7 +2892,8 @@
     "avoidTags": [
      "ap",
      "crit"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -2372,7 +2920,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Corki-burst",
@@ -2393,7 +2942,8 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Corki-crit",
@@ -2414,7 +2964,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -2442,7 +2993,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    },
    {
     "id": "Karma-mage",
@@ -2464,7 +3021,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    }
   ]
  },
@@ -2492,7 +3055,17 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ],
+     "3036": [
+      "피해 스킬 2개를 연달아 맞히기 어려워요",
+      "Hard to land two damaging abilities"
+     ]
+    }
    },
    {
     "id": "Taric-enchanter",
@@ -2514,7 +3087,21 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ],
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ],
+     "3036": [
+      "피해 스킬 2개를 연달아 맞히기 어려워요",
+      "Hard to land two damaging abilities"
+     ]
+    }
    }
   ]
  },
@@ -2542,7 +3129,17 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ],
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    },
    {
     "id": "Veigar-mage",
@@ -2564,7 +3161,17 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ],
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    },
    {
     "id": "Veigar-aptank",
@@ -2584,7 +3191,13 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ]
+    }
    }
   ]
  },
@@ -2611,7 +3224,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Trundle-tank",
@@ -2632,7 +3246,8 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -2659,7 +3274,13 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ]
+    }
    },
    {
     "id": "Swain-mage",
@@ -2681,7 +3302,17 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ],
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    },
    {
     "id": "Swain-aptank",
@@ -2701,7 +3332,13 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ]
+    }
    }
   ]
  },
@@ -2728,7 +3365,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Caitlyn-lethality",
@@ -2749,7 +3387,8 @@
     "avoidTags": [
      "ap",
      "crit"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -2776,7 +3415,8 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Blitzcrank-aptank",
@@ -2796,7 +3436,8 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Blitzcrank-burst",
@@ -2817,7 +3458,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    }
   ]
  },
@@ -2844,7 +3491,13 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ]
+    }
    },
    {
     "id": "Malphite-burst",
@@ -2865,7 +3518,17 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ],
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    },
    {
     "id": "Malphite-aptank",
@@ -2885,7 +3548,13 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ]
+    }
    }
   ]
  },
@@ -2909,11 +3578,19 @@
      "ms": 0.4,
      "on_hit": 0.4
     },
-    "mustHave": [],
+    "mustHave": [
+     1112
+    ],
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ]
+    }
    },
    {
     "id": "Katarina-aponhit",
@@ -2929,10 +3606,18 @@
      "ap": 0.8,
      "damage": 0.3
     },
-    "mustHave": [],
+    "mustHave": [
+     1112
+    ],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ]
+    }
    },
    {
     "id": "Katarina-lethality",
@@ -2949,11 +3634,19 @@
      "damage": 0.5,
      "dash": 0.4
     },
-    "mustHave": [],
+    "mustHave": [
+     1112
+    ],
     "avoidTags": [
      "ap",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ]
+    }
    }
   ]
  },
@@ -2981,7 +3674,13 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ]
+    }
    },
    {
     "id": "Nocturne-lethality",
@@ -3002,7 +3701,13 @@
     "avoidTags": [
      "ap",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ]
+    }
    },
    {
     "id": "Nocturne-fighter",
@@ -3022,7 +3727,13 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ]
+    }
    }
   ]
  },
@@ -3049,7 +3760,8 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Maokai-aptank",
@@ -3069,7 +3781,8 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -3096,7 +3809,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Renekton-lethality",
@@ -3117,7 +3831,8 @@
     "avoidTags": [
      "ap",
      "crit"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -3145,7 +3860,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "JarvanIV-lethality",
@@ -3166,7 +3882,8 @@
     "avoidTags": [
      "ap",
      "crit"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "JarvanIV-tank",
@@ -3187,7 +3904,8 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -3214,7 +3932,8 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Elise-aptank",
@@ -3234,7 +3953,8 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Elise-mage",
@@ -3256,7 +3976,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    }
   ]
  },
@@ -3285,7 +4011,17 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ],
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    },
    {
     "id": "Orianna-burst",
@@ -3306,7 +4042,17 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ],
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    },
    {
     "id": "Orianna-enchanter",
@@ -3328,7 +4074,17 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ],
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    }
   ]
  },
@@ -3356,7 +4112,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "MonkeyKing-crit",
@@ -3377,7 +4134,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "MonkeyKing-tank",
@@ -3398,7 +4156,8 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -3426,7 +4185,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    },
    {
     "id": "Brand-burst",
@@ -3447,7 +4212,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    }
   ]
  },
@@ -3474,7 +4245,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "LeeSin-lethality",
@@ -3495,7 +4267,8 @@
     "avoidTags": [
      "ap",
      "crit"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "LeeSin-tank",
@@ -3516,7 +4289,8 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -3544,7 +4318,13 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {
+     "3036": [
+      "피해 스킬 2개를 연달아 맞히기 어려워요",
+      "Hard to land two damaging abilities"
+     ]
+    }
    },
    {
     "id": "Vayne-crit",
@@ -3565,7 +4345,13 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {
+     "3036": [
+      "피해 스킬 2개를 연달아 맞히기 어려워요",
+      "Hard to land two damaging abilities"
+     ]
+    }
    }
   ]
  },
@@ -3592,7 +4378,8 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Rumble-burst",
@@ -3613,7 +4400,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    },
    {
     "id": "Rumble-aptank",
@@ -3633,7 +4426,8 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -3662,7 +4456,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    },
    {
     "id": "Cassiopeia-apbruiser",
@@ -3683,7 +4483,8 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -3710,7 +4511,8 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Skarner-bruiser",
@@ -3731,7 +4533,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -3760,7 +4563,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    },
    {
     "id": "Heimerdinger-burst",
@@ -3781,7 +4590,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    }
   ]
  },
@@ -3809,7 +4624,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Nasus-tank",
@@ -3830,7 +4646,8 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -3858,7 +4675,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    },
    {
     "id": "Nidalee-enchanter",
@@ -3880,7 +4703,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    }
   ]
  },
@@ -3907,7 +4736,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Udyr-tank",
@@ -3928,7 +4758,8 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Udyr-aptank",
@@ -3948,7 +4779,8 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -3975,7 +4807,8 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Poppy-lethality",
@@ -3996,7 +4829,8 @@
     "avoidTags": [
      "ap",
      "crit"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -4024,7 +4858,8 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Gragas-tank",
@@ -4045,7 +4880,8 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Gragas-burst",
@@ -4066,7 +4902,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    }
   ]
  },
@@ -4093,7 +4935,8 @@
     "avoidTags": [
      "ap",
      "crit"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Pantheon-bruiser",
@@ -4114,7 +4957,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -4141,7 +4985,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Ezreal-burst",
@@ -4162,7 +5007,8 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Ezreal-crit",
@@ -4183,7 +5029,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Ezreal-apult",
@@ -4202,7 +5049,13 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ]
+    }
    }
   ]
  },
@@ -4230,7 +5083,8 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Mordekaiser-aptank",
@@ -4250,7 +5104,8 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -4278,7 +5133,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Yorick-tank",
@@ -4299,7 +5155,8 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -4326,7 +5183,8 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Akali-apbruiser",
@@ -4347,7 +5205,8 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -4375,7 +5234,17 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ],
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    },
    {
     "id": "Kennen-aptank",
@@ -4395,7 +5264,13 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ]
+    }
    },
    {
     "id": "Kennen-aponhit",
@@ -4414,7 +5289,13 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ]
+    }
    }
   ]
  },
@@ -4443,7 +5324,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Garen-crit",
@@ -4464,7 +5346,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Garen-tank",
@@ -4485,7 +5368,8 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -4512,7 +5396,8 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Leona-aptank",
@@ -4532,7 +5417,8 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -4561,7 +5447,17 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ],
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    },
    {
     "id": "Malzahar-aptank",
@@ -4581,7 +5477,13 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ]
+    }
    }
   ]
  },
@@ -4608,7 +5510,8 @@
     "avoidTags": [
      "ap",
      "crit"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Talon-bruiser",
@@ -4629,7 +5532,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -4657,7 +5561,13 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ]
+    }
    },
    {
     "id": "Riven-lethality",
@@ -4678,7 +5588,13 @@
     "avoidTags": [
      "ap",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ]
+    }
    }
   ]
  },
@@ -4705,7 +5621,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "KogMaw-artillery",
@@ -4725,7 +5642,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    },
    {
     "id": "KogMaw-aponhit",
@@ -4744,7 +5667,8 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -4772,7 +5696,13 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ]
+    }
    },
    {
     "id": "Shen-bruiser",
@@ -4793,7 +5723,13 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ]
+    }
    }
   ]
  },
@@ -4820,7 +5756,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    },
    {
     "id": "Lux-enchanter",
@@ -4842,7 +5784,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    },
    {
     "id": "Lux-burst",
@@ -4863,7 +5811,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    }
   ]
  },
@@ -4889,7 +5843,17 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ],
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    },
    {
     "id": "Xerath-burst",
@@ -4910,7 +5874,17 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ],
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    }
   ]
  },
@@ -4936,7 +5910,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Shyvana-apbruiser",
@@ -4957,7 +5932,8 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -4985,7 +5961,8 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Ahri-burst",
@@ -5006,7 +5983,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    }
   ]
  },
@@ -5032,7 +6015,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Graves-lethality",
@@ -5053,7 +6037,8 @@
     "avoidTags": [
      "ap",
      "crit"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -5080,7 +6065,8 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Fizz-aptank",
@@ -5100,7 +6086,8 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Fizz-burst",
@@ -5121,7 +6108,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    }
   ]
  },
@@ -5148,7 +6141,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Volibear-aptank",
@@ -5168,7 +6162,8 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -5195,7 +6190,8 @@
     "avoidTags": [
      "ap",
      "crit"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Rengar-crit",
@@ -5216,7 +6212,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Rengar-bruiser",
@@ -5237,7 +6234,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -5263,7 +6261,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Varus-onhit",
@@ -5283,7 +6282,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Varus-aponhit",
@@ -5302,7 +6302,8 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -5329,7 +6330,8 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Nautilus-aptank",
@@ -5349,7 +6351,8 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -5377,7 +6380,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    },
    {
     "id": "Viktor-artillery",
@@ -5397,7 +6406,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    },
    {
     "id": "Viktor-burst",
@@ -5418,7 +6433,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    }
   ]
  },
@@ -5445,7 +6466,13 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ]
+    }
    },
    {
     "id": "Sejuani-aptank",
@@ -5465,7 +6492,13 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ]
+    }
    }
   ]
  },
@@ -5492,7 +6525,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Fiora-bruiser",
@@ -5513,7 +6547,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -5539,7 +6574,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    },
    {
     "id": "Ziggs-burst",
@@ -5560,7 +6601,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    },
    {
     "id": "Ziggs-mage",
@@ -5582,7 +6629,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    }
   ]
  },
@@ -5611,7 +6664,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    },
    {
     "id": "Lulu-mage",
@@ -5633,7 +6692,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    },
    {
     "id": "Lulu-aponhit",
@@ -5652,7 +6717,8 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -5679,7 +6745,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Draven-lethality",
@@ -5700,7 +6767,8 @@
     "avoidTags": [
      "ap",
      "crit"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -5728,7 +6796,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Hecarim-tank",
@@ -5749,7 +6818,8 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Hecarim-lethality",
@@ -5770,7 +6840,8 @@
     "avoidTags": [
      "ap",
      "crit"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -5797,7 +6868,8 @@
     "avoidTags": [
      "ap",
      "crit"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Khazix-bruiser",
@@ -5818,7 +6890,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -5846,7 +6919,13 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ]
+    }
    },
    {
     "id": "Darius-tank",
@@ -5867,7 +6946,13 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ]
+    }
    }
   ]
  },
@@ -5893,7 +6978,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Jayce-lethality",
@@ -5914,7 +7000,8 @@
     "avoidTags": [
      "ap",
      "crit"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -5942,7 +7029,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    },
    {
     "id": "Lissandra-burst",
@@ -5963,7 +7056,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    },
    {
     "id": "Lissandra-aptank",
@@ -5983,7 +7082,8 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -6010,7 +7110,8 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Diana-apbruiser",
@@ -6031,7 +7132,8 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Diana-aponhit",
@@ -6050,7 +7152,8 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -6078,7 +7181,8 @@
     "avoidTags": [
      "ap",
      "crit"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Quinn-crit",
@@ -6099,7 +7203,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Quinn-onhit",
@@ -6119,7 +7224,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -6146,7 +7252,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    },
    {
     "id": "Syndra-mage",
@@ -6168,7 +7280,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    }
   ]
  },
@@ -6197,7 +7315,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    },
    {
     "id": "AurelionSol-burst",
@@ -6218,7 +7342,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    }
   ]
  },
@@ -6245,7 +7375,8 @@
     "avoidTags": [
      "ap",
      "crit"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Kayn-bruiser",
@@ -6266,7 +7397,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -6294,7 +7426,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    },
    {
     "id": "Zoe-artillery",
@@ -6314,7 +7452,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    }
   ]
  },
@@ -6343,7 +7487,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    },
    {
     "id": "Zyra-burst",
@@ -6364,7 +7514,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    }
   ]
  },
@@ -6391,7 +7547,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Kaisa-aponhit",
@@ -6410,7 +7567,8 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Kaisa-crit",
@@ -6431,7 +7589,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -6459,7 +7618,17 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ],
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    },
    {
     "id": "Seraphine-mage",
@@ -6481,7 +7650,17 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ],
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    },
    {
     "id": "Seraphine-artillery",
@@ -6501,7 +7680,17 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ],
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    }
   ]
  },
@@ -6528,7 +7717,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Gnar-onhit",
@@ -6548,7 +7738,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Gnar-tank",
@@ -6569,7 +7760,8 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -6596,7 +7788,8 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Zac-aptank",
@@ -6616,7 +7809,8 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -6643,7 +7837,13 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ]
+    }
    },
    {
     "id": "Yasuo-bruiser",
@@ -6664,7 +7864,13 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ]
+    }
    }
   ]
  },
@@ -6691,7 +7897,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    },
    {
     "id": "Velkoz-burst",
@@ -6712,7 +7924,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    },
    {
     "id": "Velkoz-mage",
@@ -6734,7 +7952,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    }
   ]
  },
@@ -6762,7 +7986,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    },
    {
     "id": "Taliyah-burst",
@@ -6783,7 +8013,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    }
   ]
  },
@@ -6811,7 +8047,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Camille-lethality",
@@ -6832,7 +8069,8 @@
     "avoidTags": [
      "ap",
      "crit"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -6860,7 +8098,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Akshan-lethality",
@@ -6881,7 +8120,8 @@
     "avoidTags": [
      "ap",
      "crit"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Akshan-onhit",
@@ -6901,7 +8141,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -6928,7 +8169,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Belveth-bruiser",
@@ -6949,7 +8191,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -6976,7 +8219,8 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Braum-tank",
@@ -6997,7 +8241,8 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -7023,7 +8268,13 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ]
+    }
    },
    {
     "id": "Jhin-lethality",
@@ -7044,7 +8295,13 @@
     "avoidTags": [
      "ap",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ]
+    }
    }
   ]
  },
@@ -7073,7 +8330,13 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ]
+    }
    },
    {
     "id": "Kindred-onhit",
@@ -7093,7 +8356,13 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ]
+    }
    },
    {
     "id": "Kindred-lethality",
@@ -7114,7 +8383,13 @@
     "avoidTags": [
      "ap",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ]
+    }
    }
   ]
  },
@@ -7142,7 +8417,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Zeri-onhit",
@@ -7162,7 +8438,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -7189,7 +8466,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Jinx-onhit",
@@ -7209,7 +8487,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -7236,7 +8515,8 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "TahmKench-aptank",
@@ -7256,7 +8536,8 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -7284,7 +8565,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Briar-lethality",
@@ -7305,7 +8587,8 @@
     "avoidTags": [
      "ap",
      "crit"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Briar-fighter",
@@ -7325,7 +8608,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -7352,7 +8636,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Viego-crit",
@@ -7373,7 +8658,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -7401,7 +8687,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Senna-enchanter",
@@ -7423,7 +8710,8 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Senna-lethality",
@@ -7444,7 +8732,8 @@
     "avoidTags": [
      "ap",
      "crit"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -7472,7 +8761,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Lucian-lethality",
@@ -7493,7 +8783,8 @@
     "avoidTags": [
      "ap",
      "crit"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Lucian-onhit",
@@ -7513,7 +8804,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -7540,7 +8832,13 @@
     "avoidTags": [
      "ap",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ]
+    }
    },
    {
     "id": "Zed-bruiser",
@@ -7561,7 +8859,13 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ]
+    }
    }
   ]
  },
@@ -7588,7 +8892,13 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ]
+    }
    },
    {
     "id": "Kled-lethality",
@@ -7609,7 +8919,13 @@
     "avoidTags": [
      "ap",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ]
+    }
    }
   ]
  },
@@ -7636,7 +8952,8 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Ekko-apbruiser",
@@ -7657,7 +8974,8 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Ekko-aponhit",
@@ -7676,7 +8994,8 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -7703,7 +9022,8 @@
     "avoidTags": [
      "ap",
      "crit"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Qiyana-bruiser",
@@ -7724,7 +9044,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -7751,7 +9072,13 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ]
+    }
    },
    {
     "id": "Vi-lethality",
@@ -7772,7 +9099,13 @@
     "avoidTags": [
      "ap",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ]
+    }
    }
   ]
  },
@@ -7799,7 +9132,13 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ]
+    }
    },
    {
     "id": "Aatrox-lethality",
@@ -7820,7 +9159,13 @@
     "avoidTags": [
      "ap",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ]
+    }
    }
   ]
  },
@@ -7848,7 +9193,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    },
    {
     "id": "Nami-mage",
@@ -7870,7 +9221,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    }
   ]
  },
@@ -7900,7 +9257,8 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Azir-aponhit",
@@ -7919,7 +9277,8 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -7947,7 +9306,17 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ],
+     "3036": [
+      "피해 스킬 2개를 연달아 맞히기 어려워요",
+      "Hard to land two damaging abilities"
+     ]
+    }
    },
    {
     "id": "Yuumi-mage",
@@ -7969,7 +9338,17 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ],
+     "3036": [
+      "피해 스킬 2개를 연달아 맞히기 어려워요",
+      "Hard to land two damaging abilities"
+     ]
+    }
    }
   ]
  },
@@ -7998,7 +9377,13 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ]
+    }
    },
    {
     "id": "Samira-lethality",
@@ -8019,7 +9404,13 @@
     "avoidTags": [
      "ap",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ]
+    }
    }
   ]
  },
@@ -8046,7 +9437,8 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Thresh-aptank",
@@ -8066,7 +9458,8 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Thresh-enchanter",
@@ -8088,7 +9481,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    }
   ]
  },
@@ -8115,7 +9514,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Illaoi-tank",
@@ -8136,7 +9536,8 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -8163,7 +9564,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "RekSai-lethality",
@@ -8184,7 +9586,8 @@
     "avoidTags": [
      "ap",
      "crit"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -8213,7 +9616,17 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ],
+     "3036": [
+      "피해 스킬 2개를 연달아 맞히기 어려워요",
+      "Hard to land two damaging abilities"
+     ]
+    }
    },
    {
     "id": "Ivern-aptank",
@@ -8233,7 +9646,13 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {
+     "3036": [
+      "피해 스킬 2개를 연달아 맞히기 어려워요",
+      "Hard to land two damaging abilities"
+     ]
+    }
    },
    {
     "id": "Ivern-mage",
@@ -8255,7 +9674,17 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ],
+     "3036": [
+      "피해 스킬 2개를 연달아 맞히기 어려워요",
+      "Hard to land two damaging abilities"
+     ]
+    }
    }
   ]
  },
@@ -8282,7 +9711,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Kalista-crit",
@@ -8303,7 +9733,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -8333,7 +9764,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "3036": [
+      "피해 스킬 2개를 연달아 맞히기 어려워요",
+      "Hard to land two damaging abilities"
+     ]
+    }
    },
    {
     "id": "Bard-aponhit",
@@ -8352,7 +9789,13 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {
+     "3036": [
+      "피해 스킬 2개를 연달아 맞히기 어려워요",
+      "Hard to land two damaging abilities"
+     ]
+    }
    },
    {
     "id": "Bard-aptank",
@@ -8372,7 +9815,13 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {
+     "3036": [
+      "피해 스킬 2개를 연달아 맞히기 어려워요",
+      "Hard to land two damaging abilities"
+     ]
+    }
    }
   ]
  },
@@ -8400,7 +9849,8 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Rakan-enchanter",
@@ -8422,7 +9872,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    },
    {
     "id": "Rakan-burst",
@@ -8443,7 +9899,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    }
   ]
  },
@@ -8470,7 +9932,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Xayah-lethality",
@@ -8491,7 +9954,8 @@
     "avoidTags": [
      "ap",
      "crit"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -8519,7 +9983,8 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Ornn-aptank",
@@ -8539,7 +10004,8 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -8567,7 +10033,13 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ]
+    }
    },
    {
     "id": "Sylas-apassassin",
@@ -8588,7 +10060,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ]
+    }
    },
    {
     "id": "Sylas-aptank",
@@ -8608,7 +10086,13 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ]
+    }
    }
   ]
  },
@@ -8635,7 +10119,17 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ],
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    },
    {
     "id": "Neeko-mage",
@@ -8657,7 +10151,17 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ],
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    },
    {
     "id": "Neeko-aptank",
@@ -8677,7 +10181,13 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ]
+    }
    }
   ]
  },
@@ -8704,7 +10214,13 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {
+     "3036": [
+      "피해 스킬 2개를 연달아 맞히기 어려워요",
+      "Hard to land two damaging abilities"
+     ]
+    }
    },
    {
     "id": "Aphelios-lethality",
@@ -8725,7 +10241,13 @@
     "avoidTags": [
      "ap",
      "crit"
-    ]
+    ],
+    "ban": {
+     "3036": [
+      "피해 스킬 2개를 연달아 맞히기 어려워요",
+      "Hard to land two damaging abilities"
+     ]
+    }
    }
   ]
  },
@@ -8752,7 +10274,13 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ]
+    }
    },
    {
     "id": "Rell-aptank",
@@ -8772,7 +10300,13 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {
+     "1004": [
+      "궁극기 의존도가 높아요",
+      "Relies on ult"
+     ]
+    }
    }
   ]
  },
@@ -8800,7 +10334,8 @@
     "avoidTags": [
      "ap",
      "crit"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Pyke-bruiser",
@@ -8821,7 +10356,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -8848,7 +10384,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    },
    {
     "id": "Vex-mage",
@@ -8870,7 +10412,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    }
   ]
  },
@@ -8897,7 +10445,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Yone-bruiser",
@@ -8918,7 +10467,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -8945,7 +10495,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Ambessa-lethality",
@@ -8966,7 +10517,8 @@
     "avoidTags": [
      "ap",
      "crit"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -8994,7 +10546,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    },
    {
     "id": "Mel-burst",
@@ -9015,7 +10573,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    },
    {
     "id": "Mel-artillery",
@@ -9035,7 +10599,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    }
   ]
  },
@@ -9062,7 +10632,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Yunara-crit",
@@ -9083,7 +10654,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -9110,7 +10682,8 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Locke-burst",
@@ -9131,7 +10704,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    }
   ]
  },
@@ -9158,7 +10737,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Sett-tank",
@@ -9179,7 +10759,8 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -9207,7 +10788,8 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Lillia-mage",
@@ -9229,7 +10811,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    },
    {
     "id": "Lillia-burst",
@@ -9250,7 +10838,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    }
   ]
  },
@@ -9278,7 +10872,8 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Gwen-apassassin",
@@ -9299,7 +10894,8 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -9328,7 +10924,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    },
    {
     "id": "Renata-mage",
@@ -9350,7 +10952,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    }
   ]
  },
@@ -9377,7 +10985,8 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Aurora-mage",
@@ -9399,7 +11008,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    }
   ]
  },
@@ -9426,7 +11041,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Nilah-fighter",
@@ -9446,7 +11062,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -9473,7 +11090,8 @@
     "mustHave": [],
     "avoidTags": [
      "crit"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "KSante-bruiser",
@@ -9494,7 +11112,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -9522,7 +11141,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Smolder-crit",
@@ -9543,7 +11163,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -9571,7 +11192,17 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ],
+     "3036": [
+      "피해 스킬 2개를 연달아 맞히기 어려워요",
+      "Hard to land two damaging abilities"
+     ]
+    }
    },
    {
     "id": "Milio-mage",
@@ -9593,7 +11224,17 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ],
+     "3036": [
+      "피해 스킬 2개를 연달아 맞히기 어려워요",
+      "Hard to land two damaging abilities"
+     ]
+    }
    }
   ]
  },
@@ -9620,7 +11261,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Zaahen-lethality",
@@ -9641,7 +11283,8 @@
     "avoidTags": [
      "ap",
      "crit"
-    ]
+    ],
+    "ban": {}
    }
   ]
  },
@@ -9667,7 +11310,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    },
    {
     "id": "Hwei-mage",
@@ -9689,7 +11338,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    },
    {
     "id": "Hwei-burst",
@@ -9710,7 +11365,13 @@
     "avoidTags": [
      "ad",
      "crit"
-    ]
+    ],
+    "ban": {
+     "1129": [
+      "평타를 잘 안 쳐요",
+      "Rarely auto attacks"
+     ]
+    }
    }
   ]
  },
@@ -9737,7 +11398,8 @@
     "avoidTags": [
      "ap",
      "crit"
-    ]
+    ],
+    "ban": {}
    },
    {
     "id": "Naafiri-bruiser",
@@ -9758,7 +11420,8 @@
     "mustHave": [],
     "avoidTags": [
      "ap"
-    ]
+    ],
+    "ban": {}
    }
   ]
  }

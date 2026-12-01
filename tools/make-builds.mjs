@@ -254,6 +254,34 @@ const BUILDS = {
   Zyra: [['mage', { summon: 0.8 }], ['burst']]
 }
 
+// 챔피언별로 맞지 않는 증강 → C 고정. champs = 그 챔피언 모든 빌드, presets = 그 프리셋 빌드(except 챔피언 빼고)
+// ponytail: 챔피언 목록은 플레이 감으로 정함. 해 보며 더하고 뺀다
+const BAN = {
+  // 기본으로 돌아가기: 궁극기 봉인
+  1004: {
+    why: ['궁극기 의존도가 높아요', 'Relies on ult'], presets: ['apult'],
+    champs: ['Aatrox', 'Amumu', 'Annie', 'Chogath', 'Darius', 'Evelynn', 'FiddleSticks', 'Galio', 'Jhin', 'Karthus', 'Katarina',
+      'Kayle', 'Kennen', 'Kindred', 'Kled', 'Malphite', 'Malzahar', 'MissFortune', 'Neeko', 'Nocturne', 'Nunu', 'Orianna', 'Rell',
+      'Riven', 'Samira', 'Sejuani', 'Seraphine', 'Shen', 'Sion', 'Sona', 'Soraka', 'Swain', 'Sylas', 'Taric', 'Tryndamere', 'Urgot',
+      'Veigar', 'Vi', 'Warwick', 'Xerath', 'Yasuo', 'Zed', 'Zilean']
+  },
+  // 마법 명사수: 평타를 잘 안 치는 마법사 빌드
+  1129: {
+    why: ['평타를 잘 안 쳐요', 'Rarely auto attacks'], presets: ['burst', 'mage', 'artillery', 'apult', 'enchanter'],
+    except: ['Ashe', 'Azir', 'Bard', 'Corki', 'Ezreal', 'Kayle', 'Senna', 'Teemo', 'TwistedFate']
+  },
+  // 더블 타임: 서로 다른 피해 스킬 2개를 빠르게 맞히기 어려운 챔피언
+  3036: {
+    why: ['피해 스킬 2개를 연달아 맞히기 어려워요', 'Hard to land two damaging abilities'],
+    champs: ['Aphelios', 'Ashe', 'Bard', 'Ivern', 'Kayle', 'MasterYi', 'Milio', 'Rammus', 'Sona', 'Soraka', 'Taric', 'Tryndamere',
+      'Twitch', 'Vayne', 'Yuumi']
+  },
+  // 노련한 저격수: 카서스는 멀리서 맞힐 스킬이 없다
+  1113: { why: ['멀리서 맞힐 스킬이 없어요', 'No long-range hits to refund'], champs: ['Karthus'] }
+}
+// 챔피언 모든 빌드의 필수 증강 (S)
+const MUST = { Katarina: [1112] }   // 궁극의 저지 불가: 궁 도중 끊기지 않는다
+
 // 표에 없는 새 챔피언은 역할군으로 기본 빌드 하나
 const BY_ROLE = { marksman: 'crit', mage: 'mage', assassin: 'lethality', fighter: 'bruiser', tank: 'tank', support: 'enchanter' }
 
@@ -285,13 +313,17 @@ for (const c of champs) {
       style: i === 0 ? 'meta' : 'fun',
       default: i === 0,
       wantTags,
-      mustHave: [],
-      avoidTags: p.avoid.filter((t) => !(t in extra))
+      mustHave: MUST[c.alias] ?? [],
+      avoidTags: p.avoid.filter((t) => !(t in extra)),
+      ban: Object.fromEntries(Object.entries(BAN)
+        .filter(([, b]) => b.champs?.includes(c.alias) || (b.presets?.includes(preset) && !b.except?.includes(c.alias)))
+        .map(([id, b]) => [id, b.why]))
     }
   })
   out[c.alias] = { name: c.name, nameEn: nameEn.get(c.id) ?? c.alias, builds }
 }
-const unknown = Object.keys(BUILDS).filter((a) => !out[a])
+const unknown = [...Object.keys(BUILDS), ...Object.keys(MUST), ...Object.values(BAN).flatMap((b) => [...(b.champs ?? []), ...(b.except ?? [])])]
+  .filter((a) => !out[a])
 if (unknown.length) throw new Error(`표에만 있고 챔피언 목록에 없음: ${unknown.join(', ')}`)
 
 writeFileSync(new URL('../data/builds.json', import.meta.url), JSON.stringify(out, null, 1) + '\n')

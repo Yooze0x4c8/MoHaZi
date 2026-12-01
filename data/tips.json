@@ -290,6 +290,16 @@
    "tipEn": "Buy both Sunfire Aegis and Hollow Radiance to combine them into Void Immolation"
   }
  ],
+ "1379": [
+  {
+   "builds": [
+    "enchanter",
+    "engage"
+   ],
+   "tip": "벌이다!!!와 조합이 좋아요. 벌 적중에도 검 회복이 터져요",
+   "tipEn": "Great with BEES!!!. Bee hits also trigger the sword heal"
+  }
+ ],
  "1996": [
   {
    "tip": "주문 검 아이템 필수: 삼위일체·리치베인·황혼과 새벽·정수 약탈자",
@@ -445,6 +455,14 @@
   {
    "tip": "벌도 적중 효과라 신비한 주먹·탭 댄서 등과 잘 맞아요",
    "tipEn": "Bees count as on-hit, so they pair well with Mystic Punch and Tap Dancer"
+  },
+  {
+   "builds": [
+    "enchanter",
+    "engage"
+   ],
+   "tip": "꽃피는 새벽의 검과 조합이 좋아요. 벌도 적중 효과라 검 회복이 자주 터져요",
+   "tipEn": "Great with Sword of Blossoming Dawn. Bees count as on-hit, so the sword heals more often"
   }
  ],
  "3116": [

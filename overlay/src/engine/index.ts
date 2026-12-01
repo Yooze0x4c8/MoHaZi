@@ -10,6 +10,7 @@ export type Build = {
   wantTags: Record<string, number>
   mustHave: number[]
   avoidTags: string[]
+  ban?: Record<number, [string, string]>   // 이 챔피언에게 맞지 않는 증강 → C 고정, [이유, 영어 이유]
 }
 
 export type Tags = Record<number, string[]>   // 증강 ID → 태그 (data/tags.json)
@@ -17,6 +18,13 @@ export type Labels = Record<string, string>   // 태그 → 표시명 (한국어
 export type Lang = 'ko' | 'en'
 
 export type Rated = { id: number; score: number; grade: Grade; reason: string; detail: string; rank?: number }
+
+// 고른 증강에 따라 등급 하한을 올리는 조합. kinds = 빌드 종류(빌드 ID의 '-' 뒤)일 때만
+const COMBOS: { when: number; tag?: string; id?: number; kinds?: string[]; min: Grade }[] = [
+  { when: 1048, tag: 'crit', min: 'A' },   // 보석 건틀릿: 스킬에도 치명타가 터져서 치명타 증강이 산다
+  { when: 1379, id: 3086, kinds: ['enchanter', 'engage'], min: 'A' },   // 꽃피는 새벽의 검 + 벌이다!!! (서폿)
+  { when: 3086, id: 1379, kinds: ['enchanter', 'engage'], min: 'A' }
+]
 
 // 기획서 출발값. stat은 M4 전까지 없으므로 그 몫을 fit·syn 비율대로 나눠 준다
 const WEIGHTS = { fun: { fit: 0.8, syn: 0.1 }, meta: { fit: 0.5, syn: 0.1 } }
@@ -31,6 +39,8 @@ export function rate(id: number, build: Build, tags: Tags, labels: Labels, picke
   const w = WEIGHTS[build.style]
   const wf = w.fit / (w.fit + w.syn)
   const ws = w.syn / (w.fit + w.syn)
+  const banned = build.ban?.[id]
+  if (banned) return { id, score: -1, grade: 'C', reason: lang === 'en' ? banned[1] : banned[0], detail: t('이 챔피언엔 비추', 'Bad on this champion') }
   const mine = tags[id] ?? []
   const pickedTags = new Set(picked.flatMap((p) => tags[p] ?? []))
 
@@ -41,7 +51,13 @@ export function rate(id: number, build: Build, tags: Tags, labels: Labels, picke
   }))
   const must = build.mustHave.includes(id) ? wf * MUST_BONUS : 0
   const syn = ws * Math.min(1, mine.filter((t) => pickedTags.has(t)).length * SYN_PER_TAG)
-  const score = parts.reduce((s, p) => s + p.v, 0) + must + syn
+  let score = parts.reduce((s, p) => s + p.v, 0) + must + syn
+  const kind = build.id.slice(build.id.indexOf('-') + 1)
+  const combo = COMBOS.filter((c) => picked.includes(c.when) && (c.id === id || (c.tag && mine.includes(c.tag))) && (!c.kinds || c.kinds.includes(kind)))
+    .map((c) => CUTS.find(([g]) => g === c.min)![1])
+  const floor = Math.max(score, ...combo)
+  const lifted = floor > score
+  score = floor
   const grade = CUTS.find(([, c]) => score >= c)?.[0] ?? 'C'
 
   const name = (t: string) => labels[t] ?? t
@@ -59,6 +75,7 @@ export function rate(id: number, build: Build, tags: Tags, labels: Labels, picke
     : grade === 'A' ? t('빌드에 도움', 'Helps build')
     : t('효과 작음', 'Minor effect')
   if (must) [reason, detail] = [t('필수 증강', 'Must-have'), core]
+  else if (lifted) detail = t('고른 증강과 조합', 'Combos with picks')
   else if (syn > Math.max(0, ...parts.map((p) => p.v)) && grade !== 'C') detail = t('고른 증강과 시너지', 'Synergy with picks')
 
   return { id, score, grade, reason, detail }

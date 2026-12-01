@@ -89,3 +89,17 @@ test('전환 제안: 고른 증강이 다른 빌드에 훨씬 맞으면 제안',
   assert.equal(suggestSwitch([1, 2], gp, [crit, gp], tags, labels), null)
   assert.equal(suggestSwitch([1], crit, [crit, gp], tags, labels), null)
 })
+
+test('챔피언 규칙: 빼는 증강은 C + 이유, 고른 증강 조합은 등급 하한', () => {
+  const b: Build = { ...gp, ban: { 1: ['궁극기 의존', 'Relies on ult'] } }
+  assert.deepEqual(pick(rate(1, b, tags, labels)), ['궁극기 의존', '이 챔피언엔 비추'])
+  assert.equal(rate(1, b, tags, labels, [], 'en').reason, 'Relies on ult')
+  // 보석 건틀릿(1048)을 고르면 치명타 증강이 최소 A
+  assert.equal(rate(4, gp, tags, labels).grade, 'C')
+  assert.equal(rate(4, gp, tags, labels, [1048]).grade, 'A')
+  // 꽃피는 새벽의 검(1379) + 벌이다(3086)는 서폿 빌드만
+  const t2: Tags = { ...tags, 3086: ['on_hit'] }
+  const sup: Build = { ...gp, id: 'Nami-enchanter' }
+  assert.equal(rate(3086, sup, t2, labels, [1379]).grade, 'A')
+  assert.equal(rate(3086, gp, t2, labels, [1379]).grade, 'B')
+})

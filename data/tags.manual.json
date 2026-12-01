@@ -129,5 +129,9 @@
   "7011": ["item", "ap", "tank"],
   "7012": ["item", "ap"],
   "7014": ["dash", "ms"],
-  "7015": ["summon"]
+  "7015": ["summon"],
+  "3262": ["tank", "ap", "auto_cast", "heal"],
+  "3263": ["resist", "tank"],
+  "3264": ["resist"],
+  "3265": ["resist"]
 }

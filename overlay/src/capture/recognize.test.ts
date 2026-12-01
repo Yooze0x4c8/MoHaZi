@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { loadTemplates } from '../engine/match.ts'
-import { CARD_X, ICON, REROLL, cardAt, findCards, rerollsLeft, resolveCards, type Region } from './recognize.ts'
+import { CARD_X, CARD_X4, ICON, REROLL, cardAt, cardXs, findCards, rerollsLeft, resolveCards, type Region } from './recognize.ts'
 
 const templates = loadTemplates(JSON.parse(fs.readFileSync(new URL('../../../data/icon-features.json', import.meta.url), 'utf8')))
 const px = (id: number) => templates.find((t) => t.id === id)!.px
@@ -16,7 +16,7 @@ function frame(ids: number[], bg = [40, 44, 52]): Region {
     const t = px(id)
     for (let y = 0; y < ICON.size; y++) for (let x = 0; x < ICON.size; x++) {
       const s = (Math.floor((y * 16) / ICON.size) * 16 + Math.floor((x * 16) / ICON.size)) * 4, a = t[s + 3] / 255
-      const o = ((ICON.y + y) * W + CARD_X[k] + ICON.dx + x) * 4
+      const o = ((ICON.y + y) * W + cardXs(ids.length)[k] + ICON.dx + x) * 4
       for (let c = 0; c < 3; c++) data[o + c] = t[s + c] * a + bg[c] * (1 - a)
     }
   })
@@ -76,4 +76,14 @@ test('리롤 버튼: 갈색·금색이면 쓸 수 있음, 회색이면 쓴 것',
     return { width: w, height: h, data: out }
   }
   assert.deepEqual(rerollsLeft(region), [true, false, true])
+})
+
+test('마에스트로: 4장 배치도 찾고, 카드 위치·고른 카드도 4장 기준', () => {
+  const slots = findCards(frame([1088, 1150, 1336, 1001]), templates)
+  assert.ok(slots)
+  assert.equal(slots.length, 4)
+  assert.equal(slots[3].id, 1001)
+  assert.equal(findCards(frame([1088, 1150, 1336]), templates)!.length, 3)
+  assert.equal(cardAt({ x: CARD_X4[3] + 160, y: 400 }, 4), 3)
+  assert.equal(cardAt({ x: CARD_X4[0] + 160, y: 400 }, 3), null) // 3장 화면이면 그 자리는 카드 밖
 })

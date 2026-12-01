@@ -6,7 +6,7 @@ import { useEffect, useState, type CSSProperties } from 'react'
 import type { Build } from '../engine'
 import { BuildChip, BuildPanel } from './build'
 import { Overlay } from './view'
-import { AugmentGrades, CARD_X, type CardGrade } from './grades'
+import { AugmentGrades, cardXs, type CardGrade } from './grades'
 import { CARD, REROLL } from '../capture/recognize'
 
 const MOCK_02: CardGrade[] = [
@@ -19,13 +19,13 @@ const MOCK_02: CardGrade[] = [
 const abs = (s: CSSProperties): CSSProperties => ({ position: 'absolute', ...s })
 const line = (top: number, width: number) => <div style={abs({ left: 36, top, width, height: 10, borderRadius: 5, background: '#4d535d' })} />
 
-function FakeGame() {
+function FakeGame({ n = 3 }: { n?: number }) {
   return (
     <div className="fake-game">
       <div style={abs({ inset: 0, background: 'radial-gradient(ellipse at 50% 42%,#4b525c 0%,#2c3138 55%,#1c1f24 100%)' })} />
       <div style={abs({ inset: 0, background: 'rgba(8,9,11,.5)' })} />
       <div style={abs({ left: 0, right: 0, top: 180, textAlign: 'center', fontSize: 28, color: '#959ca6' })}>증강 선택 (게임 UI 자리표시)</div>
-      {CARD_X.map((x) => (
+      {cardXs(n).map((x) => (
         <div key={x}>
           <div style={abs({ left: x, top: CARD.y, width: CARD.w, height: CARD.h, background: '#3a3f47', border: '2px solid #535a64', borderRadius: 8, boxSizing: 'border-box' })}>
             <div style={abs({ left: 110, top: 50, width: 100, height: 100, borderRadius: 50, background: '#575e68' })} />
@@ -92,6 +92,9 @@ export function Preview({ screen }: { screen: string }) {
   if (screen === 'pick') return <PickPreview />
   if (screen === '04') return <SwitchPreview />
   // 치명타 배럴에 거인의 결의, 대마법사, 사악한 정신 → 모두 B 이하라 리롤 권장 (고른 증강: 천상의 신체, 정신 변환)
+  // 마에스트로 4장 배치 확인용 (리롤 권장까지)
+  if (screen === 'maestro') return <><FakeGame n={4} /><Overlay alias="Gangplank" cards={[1001, 2087, 1097, 1088]} rerolls={[true, true, false, true]} picked={[1013]} /></>
+  if (screen === 'maestro-reroll') return <><FakeGame n={4} /><Overlay alias="Gangplank" cards={[1001, 2087, 1097, 1001]} rerolls={[true, true, false, true]} picked={[1013, 1056]} /></>
   if (screen === '03') return <><FakeGame /><Overlay alias="Gangplank" cards={[1001, 2087, 1097]} rerolls={[true, false, false]} picked={[1013, 1056]} /></>
   if (MOCK_BUILDS[screen]) return <PanelPreview screen={screen} />
   // 궁극기 대변혁, 대마법사, 무한의 대검 업그레이드

@@ -13,8 +13,8 @@ export type CardGrade = {
 }
 
 // 1920×1080 기준 카드 왼쪽 x (인식과 같은 값)
-import { CARD_X, REROLL } from '../capture/recognize'
-export { CARD_X }
+import { cardXs, REROLL } from '../capture/recognize'
+export { cardXs }
 
 // 무대(1920×1080) 배치: 화면 높이에 맞춘 zoom, 가로 가운데 정렬 시 무대 왼쪽 위치, 무대 밖으로 나간 폭(16:10)
 export function stageBox() {
@@ -68,11 +68,11 @@ export function PickBrackets({ x }: { x: number }) {
 }
 
 // 리롤 권장: 아직 쓸 수 있는 리롤 버튼에 14px 꺾쇠 + 카드 아래 가운데 안내. avail null = 모름(전부 꺾쇠, 횟수 없이)
-export function RerollCallout({ avail }: { avail: boolean[] | null }) {
+export function RerollCallout({ avail, n = 3 }: { avail: boolean[] | null; n?: number }) {
   const left = avail?.filter(Boolean).length
   return (
     <>
-      {CARD_X.filter((_, i) => !avail || avail[i]).map((x) => (
+      {cardXs(n).filter((_, i) => !avail || avail[i]).map((x) => (
         <div key={x} className="rr" style={{ left: x + REROLL.dx - 12 }}>
           <div className="br tl" /><div className="br tr" /><div className="br bl" /><div className="br brr" />
         </div>
@@ -81,19 +81,19 @@ export function RerollCallout({ avail }: { avail: boolean[] | null }) {
         <span className="tick" />
         <div>
           <div className="t">{t('리롤을 권장해요', 'Reroll recommended')}</div>
-          <div className="s">{t('세 장 모두 B 이하예요.', 'All three are B or lower.')}{left != null && t(` 리롤 ${left}번 남음`, ` ${left} reroll${left === 1 ? '' : 's'} left`)}</div>
+          <div className="s">{n === 4 ? t('네 장 모두 B 이하예요.', 'All four are B or lower.') : t('세 장 모두 B 이하예요.', 'All three are B or lower.')}{left != null && t(` 리롤 ${left}번 남음`, ` ${left} reroll${left === 1 ? '' : 's'} left`)}</div>
         </div>
       </div>
     </>
   )
 }
 
-// 카드 3장 등급 + 추천 꺾쇠. pick은 추천 카드 번호 (없으면 표시 안 함)
+// 카드 3장(마에스트로면 4장) 등급 + 추천 꺾쇠. pick은 추천 카드 번호 (없으면 표시 안 함)
 export function AugmentGrades({ cards, pick, onOpen }: { cards: CardGrade[]; pick?: number; onOpen?: (i: number) => void }) {
   return (
     <>
-      {cards.map((c, i) => <GradeStrip key={i} x={CARD_X[i]} index={i} card={c} onOpen={() => onOpen?.(i)} />)}
-      {pick != null && <PickBrackets x={CARD_X[pick]} />}
+      {cards.map((c, i) => <GradeStrip key={i} x={cardXs(cards.length)[i]} index={i} card={c} onOpen={() => onOpen?.(i)} />)}
+      {pick != null && <PickBrackets x={cardXs(cards.length)[pick]} />}
     </>
   )
 }

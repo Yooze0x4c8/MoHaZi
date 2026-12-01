@@ -1,7 +1,7 @@
 /// <reference types="vite/client" />
 // 렌더러에서 돈다. 주 모니터 스트림을 열어 두고 필요할 때 프레임 한 장씩 떼어 온다.
 // (desktopCapturer.getSources는 한 장에 0.5초 넘게 걸려 쓰지 않는다)
-import { CARD_X, NAME, findCards, rerollsLeft, resolveCards, type Region } from './recognize'
+import { cardXs, NAME, findCards, rerollsLeft, resolveCards, type Region } from './recognize'
 import { loadTemplates } from '../engine/match'
 import ICONS_JSON from '../../../data/icon-features.json'
 import AUGMENTS_JSON from '../../../data/augments.json'
@@ -91,13 +91,13 @@ export function recognizer(onCards: (ids: (number | null)[] | null) => void, onR
     // 한 프레임 놓쳤다고 등급이 깜빡이지 않게 두 번 연속 못 찾을 때만 지운다
     if (!slots) { if (++misses === 2) { onCards(null); lastKey = '' } return false }
     misses = 0
-    onRerolls?.(rerollsLeft(region))
+    onRerolls?.(rerollsLeft(region, slots.length))
     const key = slots.map((s) => s.id).join()
     if (key === lastKey) { onCards(last); return last != null }
     if (busy) return true
     busy = true
     // 프레임은 onFrame이 끝나면 닫히므로 이름 영역은 지금 떼어 둔다 (OCR은 resolveCards가 필요한 카드만 부른다)
-    const names = slots.map((_, i) => ctx.getImageData(CARD_X[i] + NAME.dx, NAME.y, NAME.w, NAME.h))
+    const names = slots.map((_, i) => ctx.getImageData(cardXs(slots.length)[i] + NAME.dx, NAME.y, NAME.w, NAME.h))
     resolveCards(slots, async (i) => (window.api ? window.api.ocr(await png(names[i])) : ''), NAMES)
       .then((ids) => { lastKey = key; last = ids; onCards(ids) }) // ids가 null이면 능력치 모루 화면
       .catch((e) => console.error('[recognize]', e))

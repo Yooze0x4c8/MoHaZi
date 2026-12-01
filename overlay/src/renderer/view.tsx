@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { rateCards, shouldReroll, suggestSwitch, tipFor, type Build, type Tip, type Labels, type Switch, type Tags } from '../engine'
 import { search } from '../engine/search'
 import { cardAt } from '../capture/recognize'
-import { AugmentGrades, CARD_X, RerollCallout, stageBox, toStage } from './grades'
+import { AugmentGrades, cardXs, RerollCallout, stageBox, toStage } from './grades'
 import { BuildChip, BuildPanel } from './build'
 import BUILDS_JSON from '../../../data/builds.json'
 import TAGS_JSON from '../../../data/tags.json'
@@ -166,11 +166,11 @@ function ChampOverlay({ champ, alias, cards, rerolls = null, picked: initial = [
     // 1순위: 닫히기 전 3초 안에 카드를 누른 마지막 클릭
     // 2순위(훅이 안 될 때): 화면이 닫힌 걸 아는 건 두 프레임 뒤라(약 0.5~1초) 그만큼 앞의 마우스 위치를 본다
     // 2순위는 시간으로 고른 근사값. 닫힌 순간 마우스를 크게 움직이면 틀릴 수 있다 -> 패널에서 고친다
-    const click = [...clicks.current].reverse().find((c) => cardAt(c) != null)
+    const click = [...clicks.current].reverse().find((c) => cardAt(c, prev.ids.length) != null)
     clicks.current = [] // 다음 화면에 이번 클릭이 섞이지 않게
     const before = performance.now() - 700, h = mouse.current
     const at = click ?? [...h].reverse().find((m) => m.t <= before) ?? h[0] ?? null
-    const i = cardAt(at), id = i == null ? null : prev.ids[i]
+    const i = cardAt(at, prev.ids.length), id = i == null ? null : prev.ids[i]
     if (id == null) return
     setPicked((p) => [...p, id])
     lastPick.current = prev.key
@@ -193,6 +193,9 @@ function ChampOverlay({ champ, alias, cards, rerolls = null, picked: initial = [
   const hadPick = picked.length > 0
   const [panelOpen, setPanelOpen] = useState(!hadPick)
   useEffect(() => { if (hadPick) setPanelOpen(false) }, [hadPick])
+  // 마에스트로 4장이면 첫 카드(x 248)가 패널(32~400) 밑에 깔리므로 화면이 뜰 때 패널을 접는다
+  const four = resolved?.length === 4
+  useEffect(() => { if (four) setPanelOpen(false) }, [four])
 
   const pick = (id: string) => {
     if (hadPick) setPanelOpen(false) // 첫 증강 뒤엔 고르면 접는다 (그 전엔 비교해 보게 둔다)
@@ -224,9 +227,9 @@ function ChampOverlay({ champ, alias, cards, rerolls = null, picked: initial = [
       {/* key에 빌드를 넣어 다시 매길 때 등장 애니메이션을 다시 보여준다 */}
       {rated && <AugmentGrades key={build.id} cards={rated.cards.map((c) => (c ? { ...c, tip: tipFor(c.id, alias, build.id, TIPS, LANG) } : { grade: '?', reason: '' }))} pick={reroll ? undefined : rated.pick}
         onOpen={(i) => setSearching((s) => (s === i ? null : i))} />}
-      {reroll && <RerollCallout avail={rerolls} />}
+      {reroll && <RerollCallout avail={rerolls} n={resolved?.length} />}
       {searching != null && (
-        <UnknownSearch key={searching} left={CARD_X[searching] + 10}
+        <UnknownSearch key={searching} left={cardXs(resolved?.length ?? 3)[searching] + 10}
           onPick={(id) => { setFixed((f) => ({ ...f, [searching]: id })); setSearching(null) }}
           onClose={() => setSearching(null)} />
       )}

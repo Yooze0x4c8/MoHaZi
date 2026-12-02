@@ -1,5 +1,5 @@
 import { contextBridge, ipcRenderer } from 'electron'
-import type { Game } from '../main'
+import type { Game, Settings } from '../main'
 
 // 렌더러에 노출할 IPC 통로. 필요한 채널만 여기 추가한다.
 contextBridge.exposeInMainWorld('api', {
@@ -17,5 +17,12 @@ contextBridge.exposeInMainWorld('api', {
   ocr: (png: Uint8Array): Promise<string> => ipcRenderer.invoke('ocr', png),
   // 수집 모드 (COLLECT=1)에서만 쓰인다
   onSnap: (cb: () => void) => ipcRenderer.on('snap', () => cb()),
-  saveFrame: (img: Uint8Array, auto: boolean): Promise<number> => ipcRenderer.invoke('save-frame', img, auto)
+  saveFrame: (img: Uint8Array, auto: boolean): Promise<number> => ipcRenderer.invoke('save-frame', img, auto),
+  // 설정 창 (#settings)
+  settings: {
+    get: (): Promise<Settings> => ipcRenderer.invoke('settings:get'),
+    set: (k: 'visible' | 'autoStart' | 'withLol' | 'lang', v: unknown): Promise<Settings> => ipcRenderer.invoke('settings:set', k, v),
+    do: (what: 'close' | 'restart' | 'update' | 'quit' | 'feedback') => ipcRenderer.send('settings:do', what),
+    on: (cb: (s: Settings) => void) => ipcRenderer.on('settings', (_e, s: Settings) => cb(s))
+  }
 })

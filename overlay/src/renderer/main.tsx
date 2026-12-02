@@ -1,16 +1,19 @@
 import { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import type { Game } from '../main'
+import type { Game, Settings as SettingsState } from '../main'
 import { Stage } from './grades'
 import { Overlay } from './view'
 import { Preview } from './preview'
+import { Settings } from './settings'
 import { recognizer, startCapture, type Area } from '../capture'
 import './overlay.css'
 
 declare global {
   interface Window {
     api?: { onGame: (cb: (game: Game) => void) => void; onGameArea: (cb: (a: Area) => void) => void; onF7: (cb: () => void) => void; onGameClick: (cb: (p: { x: number; y: number }) => void) => () => void; setClickable: (on: boolean) => void; setFocus: (on: boolean) => void; ocr: (png: Uint8Array) => Promise<string>
-      onSnap: (cb: () => void) => void; saveFrame: (img: Uint8Array, auto: boolean) => Promise<number> }
+      onSnap: (cb: () => void) => void; saveFrame: (img: Uint8Array, auto: boolean) => Promise<number>
+      settings: { get: () => Promise<SettingsState>; set: (k: 'visible' | 'autoStart' | 'withLol' | 'lang', v: unknown) => Promise<SettingsState>
+        do: (what: 'close' | 'restart' | 'update' | 'quit' | 'feedback') => void; on: (cb: (s: SettingsState) => void) => void } }
   }
 }
 
@@ -82,5 +85,6 @@ function App() {
 
 const hash = location.hash.slice(1)
 createRoot(document.getElementById('root')!).render(
-  hash.startsWith('preview') ? <Stage><Preview screen={hash.split('-')[1] ?? '02'} /></Stage> : <App />
+  hash === 'settings' ? <Settings />
+  : hash.startsWith('preview') ? <Stage><Preview screen={hash.split('-')[1] ?? '02'} /></Stage> : <App />
 )

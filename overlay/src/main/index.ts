@@ -1,7 +1,8 @@
-import { app, BrowserWindow, desktopCapturer, globalShortcut, ipcMain, Menu, nativeImage, screen, systemPreferences, Tray } from 'electron'
+import { app, BrowserWindow, desktopCapturer, globalShortcut, ipcMain, Menu, nativeImage, screen, shell, systemPreferences, Tray } from 'electron'
+import { execFile } from 'node:child_process'
 import { join } from 'node:path'
 import { mkdir, writeFile } from 'node:fs/promises'
-import { readFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import https from 'node:https'
 import { readText } from './ocr'
 import { autoUpdater } from 'electron-updater'
@@ -10,6 +11,15 @@ import koffi from 'koffi'
 
 // alias: data/builds.json 키 (rawChampionName = 'game_character_displayname_<alias>')
 export type Game = { champion: string; alias: string; gameMode: string } | null
+
+// 설정 창에 보이는 상태. status: 게임 대기 / 증바람 중 / 다른 모드라 쉬는 중
+export type Settings = {
+  version: string; lang: 'ko' | 'en'; langNext: 'ko' | 'en'; visible: boolean
+  autoStart: boolean | null   // null = 설치한 앱이 아니라 바꿀 수 없음 (개발 모드)
+  withLol: boolean | null     // 롤과 함께 시작. null = 바꿀 수 없음 (개발 모드, 맥)
+  status: { kind: 'wait' } | { kind: 'on'; champion: string } | { kind: 'other'; mode: string }
+  update: string | null       // 받아 둔 새 버전
+}
 
 // Live Client Data API는 자체 서명 인증서를 쓴다.
 // ponytail: 인증서 검증을 끔 (localhost 전용). 공개 배포 땐 riotgames.pem을 ca로 고정.
@@ -81,11 +91,37 @@ function clientLang(): 'ko' | 'en' {
 // 앱 화면 언어: 설치할 때 고른 언어 (설치 프로그램이 %APPDATA%\MoHaZi\lang.txt에 ko/en을 쓴다). 없으면(개발·맥) 롤 언어
 function appLang(game: 'ko' | 'en'): 'ko' | 'en' {
   try {
-    const v = readFileSync(join(app.getPath('appData'), 'MoHaZi', 'lang.txt'), 'utf8').trim()
+    const v = readFileSync(langFile(), 'utf8').trim()
     if (v === 'ko' || v === 'en') return v
   } catch {}
   return game
 }
+const langFile = () => join(app.getPath('appData'), 'MoHaZi', 'lang.txt')
+
+const FEEDBACK_URL = 'https://forms.gle/TxLieyMxusiTY8jSA'
+
+// 롤과 함께 시작: 로그인 때 트레이 없이 조용히 떠 있다가 롤 클라이언트가 켜지면 트레이·오버레이를 띄운다.
+// 윈도우 시작 시 실행과 같은 로그인 항목을 쓴다 (인자 --with-lol로 구분). 윈도우 설치본에서만
+const LOL_ARG = '--with-lol'
+const canWithLol = () => app.isPackaged && process.platform === 'win32'
+const prefsFile = () => join(app.getPath('appData'), 'MoHaZi', 'prefs.json')
+function readPrefs(): { withLol?: boolean } {
+  try { return JSON.parse(readFileSync(prefsFile(), 'utf8')) } catch { return {} }
+}
+function writePrefs(p: { withLol?: boolean }) {
+  mkdirSync(join(app.getPath('appData'), 'MoHaZi'), { recursive: true })
+  writeFileSync(prefsFile(), JSON.stringify(p))
+}
+const autoStartOn = () => app.getLoginItemSettings().openAtLogin   // 인자 없는 항목 = 윈도우 시작 시 바로 실행
+const withLolOn = () => readPrefs().withLol ?? true                 // 기본값: 켬
+// 둘 다 켜져 있으면 윈도우 시작 시 바로 실행이 이긴다 (이미 떠 있으니 롤을 기다릴 필요가 없다)
+function applyLogin(autoStart: boolean, withLol: boolean) {
+  if (!app.isPackaged) return
+  app.setLoginItemSettings({ openAtLogin: autoStart || (withLol && canWithLol()), args: autoStart ? [] : [LOL_ARG] })
+}
+// 롤 클라이언트 프로세스가 떠 있는지 (tasklist는 못 찾으면 "정보: …" 한 줄만 낸다)
+const lolRunning = () => new Promise<boolean>((res) =>
+  execFile('tasklist', ['/FI', 'IMAGENAME eq LeagueClient.exe', '/NH'], { windowsHide: true }, (err, out) => res(!err && /LeagueClient\.exe/i.test(out))))
 let LANG: 'ko' | 'en' = 'ko' // 화면 문구
 let GAME_LANG: 'ko' | 'en' = 'ko' // 카드 이름 읽기 (OCR)
 const t = (ko: string, en: string) => (LANG === 'en' ? en : ko)
@@ -174,7 +210,7 @@ function createOverlay() {
     win.hide()
     clickThrough(true) // 패널 위에서 숨겨도 다시 보일 때 게임 클릭을 막지 않게
   }
-  key('F8', toggle)
+  key('F8', () => { toggle(); pushSettings() })
   key('F7', () => win.webContents.send('f7'))
 
   // 작업 표시줄에도 없고 포커스도 안 받는 창이라, 끄는 길은 트레이뿐이다
@@ -186,12 +222,59 @@ function createOverlay() {
   const tip = t('MoHaZi 증강 오버레이', 'MoHaZi augment overlay')
   tray.setToolTip(tip)
   const menu = (updateReady: boolean) => Menu.buildFromTemplate([
-    { label: t('숨기기 / 보이기 (F8)', 'Hide / Show (F8)'), click: toggle },
+    { label: t('설정', 'Settings'), click: openSettings },
+    { label: t('숨기기 / 보이기 (F8)', 'Hide / Show (F8)'), click: () => { toggle(); pushSettings() } },
     ...(updateReady ? [{ label: t('지금 재시작해서 업데이트', 'Restart now to update'), click: () => autoUpdater.quitAndInstall() }] : []),
     { type: 'separator' },
     { label: t('종료', 'Quit'), click: () => app.quit() }
   ])
   tray.setContextMenu(menu(false))
+  tray.on('click', openSettings) // 윈도우: 왼쪽 클릭으로 설정 (메뉴는 오른쪽 클릭)
+  app.on('second-instance', openSettings) // 앱을 한 번 더 실행하면 설정을 연다
+
+  // 설정 창: 트레이만 있는 앱이라 상태 확인·설정을 여기서 한다. 같은 렌더러를 #settings로 띄운다
+  let settingsWin: BrowserWindow | null = null
+  let status: Settings['status'] = { kind: 'wait' }
+  let updateReady: string | null = null
+  let langNext = LANG
+  const state = (): Settings => ({
+    version: app.getVersion(), lang: LANG, langNext, visible: win.isVisible(), status, update: updateReady,
+    autoStart: app.isPackaged ? autoStartOn() : null,
+    withLol: canWithLol() ? withLolOn() : null
+  })
+  function pushSettings() { if (settingsWin && !settingsWin.isDestroyed()) settingsWin.webContents.send('settings', state()) }
+  function openSettings() {
+    if (settingsWin && !settingsWin.isDestroyed()) { settingsWin.show(); settingsWin.focus(); return }
+    settingsWin = new BrowserWindow({
+      width: 360, height: 540, resizable: false, maximizable: false, minimizable: false, fullscreenable: false,
+      frame: false, backgroundColor: '#0E0F12', show: false, title: 'MoHaZi',
+      webPreferences: { preload: join(__dirname, '../preload/index.js') }
+    })
+    settingsWin.setAlwaysOnTop(true, 'screen-saver', 1) // 오버레이(같은 단계) 위로
+    settingsWin.once('ready-to-show', () => settingsWin?.show())
+    settingsWin.on('closed', () => { settingsWin = null })
+    if (process.env.ELECTRON_RENDERER_URL) settingsWin.loadURL(`${process.env.ELECTRON_RENDERER_URL}?lang=${LANG}#settings`)
+    else settingsWin.loadFile(join(__dirname, '../renderer/index.html'), { query: { lang: LANG }, hash: 'settings' })
+  }
+  ipcMain.handle('settings:get', () => state())
+  ipcMain.handle('settings:set', (_e, k: string, v: unknown) => {
+    if (k === 'visible' && v !== win.isVisible()) toggle()
+    if (k === 'autoStart') applyLogin(!!v, withLolOn())
+    if (k === 'withLol' && canWithLol()) { writePrefs({ ...readPrefs(), withLol: !!v }); applyLogin(autoStartOn(), !!v) }
+    if (k === 'lang' && (v === 'ko' || v === 'en')) {
+      mkdirSync(join(app.getPath('appData'), 'MoHaZi'), { recursive: true })
+      writeFileSync(langFile(), v)
+      langNext = v
+    }
+    return state()
+  })
+  ipcMain.on('settings:do', (_e, what: string) => {
+    if (what === 'close') settingsWin?.close()
+    if (what === 'restart') { app.relaunch(); app.quit() }
+    if (what === 'update') autoUpdater.quitAndInstall()
+    if (what === 'quit') app.quit()
+    if (what === 'feedback') shell.openExternal(FEEDBACK_URL)
+  })
   // 창 없이 트레이에만 뜨는 앱이라, 켜졌다는 걸 한 번 알려 준다. 이미 게임 중이면 게임 화면을 가리지 않게 건너뛴다
   detectGame().then((g) => { if (!g) showIntro() })
 
@@ -201,6 +284,8 @@ function createOverlay() {
   if (app.isPackaged && process.platform === 'win32') {
     autoUpdater.on('update-downloaded', ({ version }) => {
       tray.setContextMenu(menu(true))
+      updateReady = version
+      pushSettings()
       tray.displayBalloon({ title: t('MoHaZi 업데이트', 'MoHaZi update'), content: t(`${version} 버전을 받았어요. 다음에 켤 때 적용돼요.`, `Version ${version} downloaded. It applies next time you start the app.`) })
     })
     autoUpdater.on('error', (e) => console.error('[update]', e)) // 인터넷이 없거나 GitHub이 안 될 때. 앱은 그대로 쓴다
@@ -263,10 +348,12 @@ function createOverlay() {
       const found = await detectGame()
       const game = found?.gameMode === MODE ? found : null
       fitToGame(!!game)
-      const key = JSON.stringify(game)
+      const key = JSON.stringify([game, found?.gameMode]) // 다른 모드 ↔ 대기도 설정 창 상태에 보이게
       if (key !== last) {
         last = key
         win.webContents.send('game', game)
+        status = game ? { kind: 'on', champion: game.champion } : found ? { kind: 'other', mode: found.gameMode } : { kind: 'wait' }
+        pushSettings()
         tray.setToolTip(found && !game ? t(`MoHaZi: 증바람 판이 아니라 쉬는 중 (모드 ${found.gameMode})`, `MoHaZi: idle, not an ARAM: Mayhem game (mode ${found.gameMode})`) : tip)
       }
     }, 2000)
@@ -296,6 +383,13 @@ else app.whenReady().then(() => {
   }
   GAME_LANG = clientLang()
   LANG = appLang(GAME_LANG)
-  createOverlay()
+  // 처음 켠 설치본: 롤과 함께 시작을 기본으로 켠다
+  if (canWithLol() && readPrefs().withLol === undefined) { writePrefs({ withLol: true }); applyLogin(autoStartOn(), true) }
+  if (!(canWithLol() && process.argv.includes(LOL_ARG))) return createOverlay()
+  // 로그인 때 --with-lol로 켜졌다: 롤 클라이언트가 뜰 때까지 트레이 없이 기다린다. 그 사이 앱을 직접 실행하면 바로 띄운다
+  let started = false
+  const start = () => { if (started) return; started = true; clearInterval(timer); app.off('second-instance', start); createOverlay() }
+  app.on('second-instance', start)
+  const timer = setInterval(() => lolRunning().then((on) => on && start()), 5000)
 })
 app.on('will-quit', () => globalShortcut.unregisterAll())

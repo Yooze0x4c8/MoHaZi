@@ -255,3 +255,35 @@ button.chip:hover { background: rgba(30, 32, 38, .9); }
 .it-row span { min-width: 0; }
 .it-row small { display: block; font-size: 11px; color: var(--accent); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .it-empty { font-size: 12px; line-height: 1.5; color: var(--text-faint); }
+
+/* 설정 창 (#settings, 360×540). 창 자체가 테두리 없음이라 머리 부분을 끌어서 옮긴다 */
+.settings {
+  position: fixed; inset: 0; display: flex; flex-direction: column; background: #0E0F12; color: var(--text-primary);
+  font-family: var(--font); letter-spacing: var(--tracking); border: 1px solid var(--line); box-sizing: border-box;
+}
+.s-head { display: flex; justify-content: space-between; align-items: center; padding: 18px 20px 14px; -webkit-app-region: drag; }
+.s-head button { -webkit-app-region: no-drag; }
+.s-title { font-size: 18px; font-weight: 700; }
+.s-ver { font-size: 12px; color: var(--text-faint); margin-top: 2px; }
+.s-status { display: flex; align-items: center; gap: 8px; margin: 0 20px 12px; padding: 10px 12px; border-radius: 4px; background: rgba(242, 239, 232, .05); font-size: 13px; }
+.s-status .dot { width: 8px; height: 8px; border-radius: 4px; background: var(--text-faint); }
+.s-status .dot.on { background: var(--accent); }
+.s-list { flex: 1; }
+.s-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 20px; border-top: 1px solid var(--divider); }
+.s-name { font-size: 14px; }
+.s-desc { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
+.s-desc.accent { color: var(--accent); }
+.switch-btn {
+  flex: none; width: 40px; height: 22px; border-radius: 11px; border: 1px solid rgba(242, 239, 232, .28); background: transparent;
+  position: relative; cursor: pointer; padding: 0; transition: background-color 120ms var(--ease-out), border-color 120ms var(--ease-out);
+}
+.switch-btn i { position: absolute; left: 3px; top: 3px; width: 14px; height: 14px; border-radius: 7px; background: var(--text-muted); transition: transform 160ms var(--ease-out); }
+.switch-btn.on { background: var(--accent); border-color: var(--accent); }
+.switch-btn.on i { transform: translateX(18px); background: #fff; }
+.switch-btn:disabled { opacity: .4; cursor: default; }
+.switch-btn:focus-visible, .seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.seg { display: flex; border: 1px solid rgba(242, 239, 232, .28); border-radius: 3px; overflow: hidden; flex: none; }
+.seg button { border: 0; background: transparent; color: var(--text-muted); font: inherit; font-size: 12px; padding: 5px 10px; cursor: pointer; }
+.seg button.on { background: var(--accent-tint); color: var(--text-primary); }
+.s-foot { display: flex; justify-content: flex-end; align-items: center; gap: 8px; padding: 14px 20px; border-top: 1px solid var(--divider); }
+.s-foot .accept { margin-right: auto; color: var(--text-primary); font-family: inherit; }

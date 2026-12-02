@@ -4,11 +4,14 @@ import { search } from '../engine/search'
 import { cardAt } from '../capture/recognize'
 import { AugmentGrades, cardXs, RerollCallout, stageBox, toStage } from './grades'
 import { BuildChip, BuildPanel } from './build'
+import { ItemChip, ItemPanel, type ItemInfo } from './items'
+import { recommendItems } from '../engine/items'
 import BUILDS_JSON from '../../../data/builds.json'
 import TAGS_JSON from '../../../data/tags.json'
 import AUGMENTS_JSON from '../../../data/augments.json'
 import TIPS_JSON from '../../../data/tips.json'
 import TIERS_JSON from '../../../data/tiers.json'
+import ITEMS_JSON from '../../../data/items.json'
 import { LANG, t } from './i18n'
 
 // 데이터는 두 언어를 함께 들고 있다 (nameEn 등). 여기서 화면 언어 쪽으로 골라 둔다
@@ -24,6 +27,8 @@ const TAGS = TAGS_JSON.tags as unknown as Tags
 const LABELS = (en ? TAGS_JSON.labelsEn : TAGS_JSON.labels) as Labels
 const AUGMENTS = (AUGMENTS_JSON as { id: number; name: string; nameEn: string; rarity: string }[]).map((a) => ({ ...a, name: en ? a.nameEn : a.name }))
 const TIPS = TIPS_JSON as Record<string, Tip[]>
+const ITEM_DATA = ITEMS_JSON as unknown as { items: Record<number, ItemInfo & { nameEn: string }>; augItems: Record<number, number[]> }
+const ITEMS: Record<number, ItemInfo> = en ? Object.fromEntries(Object.entries(ITEM_DATA.items).map(([id, i]) => [id, { ...i, name: i.nameEn }])) : ITEM_DATA.items
 const RARITY: Record<string, string> = en ? { silver: 'Silver', gold: 'Gold', prismatic: 'Prismatic' } : { silver: '실버', gold: '골드', prismatic: '프리즈마틱' }
 const NAME: Record<number, string> = Object.fromEntries(AUGMENTS.map((a) => [a.id, a.name]))
 const clickable = (on: boolean) => window.api?.setClickable(on)
@@ -197,7 +202,11 @@ function ChampOverlay({ champ, alias, cards, rerolls = null, picked: initial = [
   useEffect(() => { if (hadPick) setPanelOpen(false) }, [hadPick])
   // 마에스트로 4장이면 첫 카드(x 248)가 패널(32~400) 밑에 깔리므로 화면이 뜰 때 패널을 접는다
   const four = resolved?.length === 4
-  useEffect(() => { if (four) setPanelOpen(false) }, [four])
+  useEffect(() => { if (four) { setPanelOpen(false); setItemsOpen(false) } }, [four])
+  // 추천 아이템 패널: 칩을 눌러 열고 접기로 닫는다. 빌드 패널과 같은 자리를 쓰므로 하나만 연다
+  const [itemsOpen, setItemsOpen] = useState(false)
+  useEffect(() => { if (panelOpen) setItemsOpen(false) }, [panelOpen])
+  const items = recommendItems(build, picked, ITEM_DATA.augItems)
 
   const pick = (id: string) => {
     if (hadPick) setPanelOpen(false) // 첫 증강 뒤엔 고르면 접는다 (그 전엔 비교해 보게 둔다)
@@ -226,6 +235,10 @@ function ChampOverlay({ champ, alias, cards, rerolls = null, picked: initial = [
             picks={{ names: picked.map((id) => NAME[id] ?? String(id)), tips: picked.map((id) => tipFor(id, alias, build.id, TIPS, LANG)), onEdit: setEditing, onAdd: () => setEditing('add'),
               onRemove: (i) => setPicked((p) => p.filter((_, j) => j !== i)) }} />
         : <BuildChip build={build} picked={picked.length} onOpen={() => setPanelOpen(true)} />}
+      {!panelOpen && (itemsOpen
+        ? <ItemPanel build={build.name} core={items.core} added={items.added} common={build.itemsCommon} items={ITEMS}
+            augName={(id) => NAME[id] ?? String(id)} onClose={() => setItemsOpen(false)} />
+        : items.core.length + items.added.length > 0 && <ItemChip count={items.core.length + items.added.length} added={items.added.length} onOpen={() => setItemsOpen(true)} />)}
       {/* key에 빌드를 넣어 다시 매길 때 등장 애니메이션을 다시 보여준다 */}
       {rated && <AugmentGrades key={build.id} cards={rated.cards.map((c) => (c ? { ...c, tip: tipFor(c.id, alias, build.id, TIPS, LANG) } : { grade: '?', reason: '' }))} pick={reroll ? undefined : rated.pick}
         onOpen={(i) => setSearching((s) => (s === i ? null : i))} />}

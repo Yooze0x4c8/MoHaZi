@@ -30,13 +30,23 @@ for (const c of summary.filter((c) => c.id > 0 && !c.alias.includes('_'))) {
     const at = html.indexOf('builds:[{type:')
     const builds = {}
     if (at >= 0) {
-      // 여러 번 나오는 배열은 함수 인자로 빠지고 앞에서 e[0]={id:…,rank:…} 식으로 채워진다 → 변수 이름으로 찾는다
-      const vars = {}
-      for (const [, v, i, id] of html.slice(0, at).matchAll(/\b([a-z]+)\[(\d+)\]=\{id:(\d+),rank:/g)) (vars[v] ??= [])[+i] = +id
-      const ids = (inline, v) => (inline != null ? [...inline.matchAll(/\{id:(\d+),rank:\d+/g)].map((m) => +m[1]) : vars[v] ?? [])   // rank 순서
-      const re = /\{type:"(\w+)",items:(?:\[[^\]]*\]|[a-z]+),good:(?:\[(.*?)\]|([a-z]+)),bad:(?:\[(.*?)\]|([a-z]+)),stats:\{tier:"(\w)"/g
-      for (const [, type, good, goodVar, bad, badVar, tier] of html.slice(at).matchAll(re))
-        builds[type] = { tier, good: ids(good, goodVar).filter(Boolean), bad: ids(bad, badVar).filter(Boolean) }
+      // 여러 번 나오는 배열은 함수 인자로 빠지고 앞에서 a[0]=3084; e[0]={id:…,rank:…} 식으로 채워진다 → 변수 이름으로 찾는다
+      const pre = html.slice(0, at)
+      const nums = {}, entries = {}
+      for (const [, v, i, n] of pre.matchAll(/\b([a-z]+)\[(\d+)\]=(\d+);/g)) (nums[v] ??= [])[+i] = +n
+      for (const [, v, i, e] of pre.matchAll(/\b([a-z]+)\[(\d+)\]=(\{id:\d+,rank:[^}]*\})/g)) (entries[v] ??= [])[+i] = e
+      const arr = (s) => (s.startsWith('[') ? (s.match(/\d+/g) ?? []).map(Number) : (nums[s] ?? []).filter(Boolean))
+      // 증강 한 줄 {id,rank,name,rarity,items,signatureItems,…} → id와 그 증강을 골랐을 때 따로 사는 아이템(signatureItems). rank 순서
+      const list = (inline, v) => (inline != null ? [...inline.matchAll(/\{id:\d+,rank:[^}]*\}/g)].map((m) => m[0]) : (entries[v] ?? []).filter(Boolean))
+        .map((e) => ({ id: +e.match(/id:(\d+)/)[1], sig: arr(e.match(/signatureItems:(\[[\d,]*\]|[a-z]+)/)?.[1] ?? '[]') }))
+      const re = /\{type:"(\w+)",items:(\[[\d,]*\]|[a-z]+),good:(?:\[(.*?)\]|([a-z]+)),bad:(?:\[(.*?)\]|([a-z]+)),stats:\{tier:"(\w)"/g
+      for (const [, type, items, good, goodVar, bad, badVar, tier] of html.slice(at).matchAll(re)) {
+        const g = list(good, goodVar)
+        builds[type] = {
+          tier, items: arr(items), good: g.map((e) => e.id), bad: list(bad, badVar).map((e) => e.id),
+          sig: Object.fromEntries(g.filter((e) => e.sig.length).map((e) => [e.id, e.sig]))
+        }
+      }
     }
     if (Object.keys(builds).length) champs[c.alias] = builds
     else failed.push(c.alias)

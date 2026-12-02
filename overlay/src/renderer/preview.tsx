@@ -1,6 +1,7 @@
 // 미리보기: npm run dev 후 브라우저에서 /#preview-02 (01, 06, 07도) → screens/의 같은 번호 PNG와 비교
 // /#preview-03: 리롤 권장 (실제 엔진·빌드 데이터)
 // /#preview-04: 치명타 배럴인데 AP 증강 3개를 고른 상태 → 전환 배너(버튼이나 F7로 AP 무한궁). 가운데 카드는 인식 실패 '?'
+// /#preview-items: 볼리베어(벌이다!!!, 무한의 대검 업그레이드를 고름). 왼쪽 위 '추천 아이템' 칩을 누르면 패널
 // /#preview-02a: 실제 엔진·빌드 데이터로 갱플랭크 증강 화면. 패널에서 빌드를 누르면 다시 매긴다 (02a → 02b)
 import { useEffect, useState, type CSSProperties } from 'react'
 import type { Build } from '../engine'
@@ -90,6 +91,7 @@ function PickPreview() {
 
 export function Preview({ screen }: { screen: string }) {
   if (screen === 'pick') return <PickPreview />
+  if (screen === 'items') return <><FakeGame /><Overlay alias="Volibear" cards={null} picked={[3086, 1336]} /></>
   if (screen === '04') return <SwitchPreview />
   // 치명타 배럴에 거인의 결의, 대마법사, 사악한 정신 → 모두 B 이하라 리롤 권장 (고른 증강: 천상의 신체, 정신 변환)
   // 마에스트로 4장 배치 확인용 (리롤 권장까지)

@@ -1,0 +1,603 @@
+{
+ "items": {
+  "2065": {
+   "name": "슈렐리아의 군가",
+   "nameEn": "Shurelya's Battlesong",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/2065_tank_t4_shurelyasbattlesong.png"
+  },
+  "2501": {
+   "name": "지배자의 피갑옷",
+   "nameEn": "Overlord's Bloodmail",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/7111_overlordsbloodmail.png"
+  },
+  "2502": {
+   "name": "끝없는 절망",
+   "nameEn": "Unending Despair",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/2502_unendingdespair.png"
+  },
+  "2503": {
+   "name": "어둠불꽃 횃불",
+   "nameEn": "Blackfire Torch",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/2503_blackfiretorch64.png"
+  },
+  "2504": {
+   "name": "케이닉 루컨",
+   "nameEn": "Kaenic Rookern",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/2504_kaenicrookern.png"
+  },
+  "2510": {
+   "name": "황혼과 새벽",
+   "nameEn": "Dusk and Dawn",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/2510_apfightersheen.png"
+  },
+  "2512": {
+   "name": "악마사냥꾼의 화살",
+   "nameEn": "Fiendhunter Bolts",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/2512_adcallin.png"
+  },
+  "2517": {
+   "name": "끝없는 갈망",
+   "nameEn": "Endless Hunger",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/2517_adfighteromnivamp.png"
+  },
+  "2522": {
+   "name": "실체화 장비",
+   "nameEn": "Actualizer",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/2522_manaactive.png"
+  },
+  "2523": {
+   "name": "마법광학 장치 C44",
+   "nameEn": "Hexoptics C44",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/2523_adcscope.png"
+  },
+  "2530": {
+   "name": "악곡의 왕관",
+   "nameEn": "Diadem of Songs",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/2530_enchantertearupgraded.png"
+  },
+  "3006": {
+   "name": "광전사의 군화",
+   "nameEn": "Berserker's Greaves",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3006_class_t2_berserkersgreaves.png"
+  },
+  "3008": {
+   "name": "탐욕의 군화",
+   "nameEn": "Gluttonous Greaves",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3008_gluttonousgreaves.png"
+  },
+  "3009": {
+   "name": "신속의 장화",
+   "nameEn": "Boots of Swiftness",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3009_class_t2_bootsofswiftness.png"
+  },
+  "3020": {
+   "name": "마법사의 신발",
+   "nameEn": "Sorcerer's Shoes",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3020_class_t2_sorcerersshoes.png"
+  },
+  "3031": {
+   "name": "무한의 대검",
+   "nameEn": "Infinity Edge",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3031_marksman_t3_infinityedge.png"
+  },
+  "3032": {
+   "name": "윤 탈 야생화살",
+   "nameEn": "Yun Tal Wildarrows",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3032_yuntalwildarrows.png"
+  },
+  "3033": {
+   "name": "필멸자의 운명",
+   "nameEn": "Mortal Reminder",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3033_marksman_t3_mortalreminder.png"
+  },
+  "3036": {
+   "name": "도미닉 경의 인사",
+   "nameEn": "Lord Dominik's Regards",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3036_marksman_t3_dominikregards.png"
+  },
+  "3040": {
+   "name": "대천사의 포옹",
+   "nameEn": "Seraph's Embrace",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3048_mage_t3_seraphsembrace.png"
+  },
+  "3042": {
+   "name": "무라마나",
+   "nameEn": "Muramana",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3042_marksman_t3_muramana.png"
+  },
+  "3046": {
+   "name": "유령 무희",
+   "nameEn": "Phantom Dancer",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3046_marksman_t3_phantomdancer.png"
+  },
+  "3050": {
+   "name": "지크의 융합",
+   "nameEn": "Zeke's Convergence",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3050_enchanter_t3_zekesconvergence.png"
+  },
+  "3053": {
+   "name": "스테락의 도전",
+   "nameEn": "Sterak's Gage",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3053_steraks_gage.png"
+  },
+  "3057": {
+   "name": "광휘의 검",
+   "nameEn": "Sheen",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3057_fighter_t2_sheen.png"
+  },
+  "3065": {
+   "name": "정령의 형상",
+   "nameEn": "Spirit Visage",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3065_tank_t3_spiritvisage.png"
+  },
+  "3068": {
+   "name": "태양불꽃 방패",
+   "nameEn": "Sunfire Aegis",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3068_tank_t4_sunfireaegis.png"
+  },
+  "3071": {
+   "name": "칠흑의 양날 도끼",
+   "nameEn": "Black Cleaver",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3071_fighter_t3_blackcleaver.png"
+  },
+  "3072": {
+   "name": "피바라기",
+   "nameEn": "Bloodthirster",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3072_fighter_t3_bloodthirster.png"
+  },
+  "3073": {
+   "name": "실험적 마공학판",
+   "nameEn": "Experimental Hexplate",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3073_hexaegis.png"
+  },
+  "3074": {
+   "name": "굶주린 히드라",
+   "nameEn": "Ravenous Hydra",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3074_fighter_t3_ravenoushydra.png"
+  },
+  "3075": {
+   "name": "가시 갑옷",
+   "nameEn": "Thornmail",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3075_tank_t3_thornmail.png"
+  },
+  "3078": {
+   "name": "삼위일체",
+   "nameEn": "Trinity Force",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3078_fighter_t4_trinityforce.png"
+  },
+  "3083": {
+   "name": "워모그의 갑옷",
+   "nameEn": "Warmog's Armor",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3083_tank_t3_warmogs.png"
+  },
+  "3084": {
+   "name": "강철심장",
+   "nameEn": "Heartsteel",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3084_tank_t4_heartsteel.png"
+  },
+  "3085": {
+   "name": "루난의 허리케인",
+   "nameEn": "Runaan's Hurricane",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3085_marksman_t3_runaans.png"
+  },
+  "3087": {
+   "name": "스태틱의 단검",
+   "nameEn": "Statikk Shiv",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3087_statikk_shiv.png"
+  },
+  "3089": {
+   "name": "라바돈의 죽음모자",
+   "nameEn": "Rabadon's Deathcap",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3089_mage_t3_deathcap.png"
+  },
+  "3091": {
+   "name": "마법사의 최후",
+   "nameEn": "Wit's End",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3091_fighter_t3_witsend.png"
+  },
+  "3094": {
+   "name": "고속 연사포",
+   "nameEn": "Rapid Firecannon",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3094_marksman_t3_rapidfirehandcannon.png"
+  },
+  "3095": {
+   "name": "폭풍갈퀴",
+   "nameEn": "Stormrazor",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3095_windblade.png"
+  },
+  "3100": {
+   "name": "리치베인",
+   "nameEn": "Lich Bane",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3100_mage_t3_lichbane.png"
+  },
+  "3102": {
+   "name": "밴시의 장막",
+   "nameEn": "Banshee's Veil",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3102_mage_t3_bansheesveil.png"
+  },
+  "3107": {
+   "name": "구원",
+   "nameEn": "Redemption",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3107_enchanter_t3_redemption.png"
+  },
+  "3109": {
+   "name": "기사의 맹세",
+   "nameEn": "Knight's Vow",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3109_tank_t3_knightsvow.png"
+  },
+  "3110": {
+   "name": "얼어붙은 심장",
+   "nameEn": "Frozen Heart",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3110_tank_t3_frozenheart.png"
+  },
+  "3111": {
+   "name": "헤르메스의 발걸음",
+   "nameEn": "Mercury's Treads",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3111_class_t2_mercurystreads.png"
+  },
+  "3115": {
+   "name": "내셔의 이빨",
+   "nameEn": "Nashor's Tooth",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3115_mage_t3_nashorstooth.png"
+  },
+  "3116": {
+   "name": "라일라이의 수정홀",
+   "nameEn": "Rylai's Crystal Scepter",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3116_mage_t3_rylajscrystalscepter.png"
+  },
+  "3118": {
+   "name": "악의",
+   "nameEn": "Malignance",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3118_malignance.png"
+  },
+  "3121": {
+   "name": "종말의 겨울",
+   "nameEn": "Fimbulwinter",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3121_fimbulwinter.png"
+  },
+  "3124": {
+   "name": "구인수의 격노검",
+   "nameEn": "Guinsoo's Rageblade",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3124_marksman_t3_guinsoosrageblade.png"
+  },
+  "3128": {
+   "name": "죽음불꽃 손아귀",
+   "nameEn": "Deathfire Grasp",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3128_deathfire_grasp.png"
+  },
+  "3135": {
+   "name": "공허의 지팡이",
+   "nameEn": "Void Staff",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3135_mage_t3_voidstaff.png"
+  },
+  "3137": {
+   "name": "무덤꽃",
+   "nameEn": "Cryptbloom",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3137_cryptbloom.png"
+  },
+  "3142": {
+   "name": "요우무의 유령검",
+   "nameEn": "Youmuu's Ghostblade",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3142_assassin_t3_youmuusghostblade.png"
+  },
+  "3143": {
+   "name": "란두인의 예언",
+   "nameEn": "Randuin's Omen",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3143_tank_t3_randuinsomen.png"
+  },
+  "3146": {
+   "name": "마법공학 총검",
+   "nameEn": "Hextech Gunblade",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3146_hextechgunblade.png"
+  },
+  "3152": {
+   "name": "마법공학 로켓 벨트",
+   "nameEn": "Hextech Rocketbelt",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3152_mage_t4_hextechrocketbelt.png"
+  },
+  "3153": {
+   "name": "몰락한 왕의 검",
+   "nameEn": "Blade of The Ruined King",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3153_fighter_t3_bladeoftheruinedking.png"
+  },
+  "3156": {
+   "name": "맬모셔스의 아귀",
+   "nameEn": "Maw of Malmortius",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3156_fighter_t3_mawofmalmortius.png"
+  },
+  "3157": {
+   "name": "존야의 모래시계",
+   "nameEn": "Zhonya's Hourglass",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3157_mage_t3_zhonyashourglass.png"
+  },
+  "3158": {
+   "name": "명석함의 아이오니아 장화",
+   "nameEn": "Ionian Boots of Lucidity",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3158_class_t2_ionianbootsoflucidity.png"
+  },
+  "3161": {
+   "name": "쇼진의 창",
+   "nameEn": "Spear of Shojin",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3161_fighter_t3_spearofshojin.png"
+  },
+  "3165": {
+   "name": "모렐로노미콘",
+   "nameEn": "Morellonomicon",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3165_mage_t3_morellonomicon.png"
+  },
+  "3190": {
+   "name": "강철의 솔라리 펜던트",
+   "nameEn": "Locket of the Iron Solari",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3190_enchanter_t4_locketofironsolari.png"
+  },
+  "3222": {
+   "name": "미카엘의 축복",
+   "nameEn": "Mikael's Blessing",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3222_enchanter_t3_mikaelsblessing.png"
+  },
+  "3302": {
+   "name": "경계",
+   "nameEn": "Terminus",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3302_terminus.png"
+  },
+  "3504": {
+   "name": "불타는 향로",
+   "nameEn": "Ardent Censer",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3504_enchanter_t3_ardentcenser.png"
+  },
+  "3508": {
+   "name": "정수 약탈자",
+   "nameEn": "Essence Reaver",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3508_marksman_t3_essencereaver.png"
+  },
+  "3742": {
+   "name": "망자의 갑옷",
+   "nameEn": "Dead Man's Plate",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3742_tank_t3_deadmansplate.png"
+  },
+  "3748": {
+   "name": "거대한 히드라",
+   "nameEn": "Titanic Hydra",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3748_fighter_t3_titanichydra.png"
+  },
+  "3814": {
+   "name": "밤의 끝자락",
+   "nameEn": "Edge of Night",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3814_assassin_t3_edgeofnight.png"
+  },
+  "4004": {
+   "name": "망령 해적검",
+   "nameEn": "Spectral Cutlass",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/4004_assassin_t3_spectralcutlass.png"
+  },
+  "4005": {
+   "name": "제국의 명령",
+   "nameEn": "Imperial Mandate",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/4005_enchanter_t4_imperialmandate.png"
+  },
+  "4011": {
+   "name": "꽃피는 새벽의 검",
+   "nameEn": "Sword of Blossoming Dawn",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/4011_swordofblossomingdawn.png"
+  },
+  "4401": {
+   "name": "대자연의 힘",
+   "nameEn": "Force of Nature",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/4401_tank_t3_forceofnature.png"
+  },
+  "4402": {
+   "name": "활력증진의 펜던트",
+   "nameEn": "Innervating Locket",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3032_innervating_locket.project_jade.png"
+  },
+  "4628": {
+   "name": "지평선의 초점",
+   "nameEn": "Horizon Focus",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/4628_mage_t3_horizonfocus.png"
+  },
+  "4629": {
+   "name": "우주의 추진력",
+   "nameEn": "Cosmic Drive",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/4629_mage_t3_cosmicdrive.png"
+  },
+  "4633": {
+   "name": "균열 생성기",
+   "nameEn": "Riftmaker",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/4633_mage_t4_riftmaker.png"
+  },
+  "4645": {
+   "name": "그림자불꽃",
+   "nameEn": "Shadowflame",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/4645_shadowflame.png"
+  },
+  "4646": {
+   "name": "폭풍 쇄도",
+   "nameEn": "Stormsurge",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/4646_stormsurge.png"
+  },
+  "6333": {
+   "name": "죽음의 무도",
+   "nameEn": "Death's Dance",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6333_fighter_t3_deathsdance.png"
+  },
+  "6610": {
+   "name": "갈라진 하늘",
+   "nameEn": "Sundered Sky",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6610_sunderedsky.png"
+  },
+  "6616": {
+   "name": "흐르는 물의 지팡이",
+   "nameEn": "Staff of Flowing Water",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3744_enchanter_t3_staffofflowingwater.png"
+  },
+  "6617": {
+   "name": "월석 재생기",
+   "nameEn": "Moonstone Renewer",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6617_enchanter_t4_moonstonerenewer.png"
+  },
+  "6620": {
+   "name": "헬리아의 메아리",
+   "nameEn": "Echoes of Helia",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6620_echoes_of_helia.png"
+  },
+  "6621": {
+   "name": "새벽심장",
+   "nameEn": "Dawncore",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6621_dawncore.png"
+  },
+  "6631": {
+   "name": "발걸음 분쇄기",
+   "nameEn": "Stridebreaker",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6631_fighter_t4_stridebreaker.png"
+  },
+  "6653": {
+   "name": "리안드리의 고통",
+   "nameEn": "Liandry's Torment",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6653_mage_t4_liandrysanguish.png"
+  },
+  "6655": {
+   "name": "루덴의 메아리",
+   "nameEn": "Luden's Echo",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6655_mage_t4_ludenstempest.png"
+  },
+  "6657": {
+   "name": "영겁의 지팡이",
+   "nameEn": "Rod of Ages",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6657_mage_t4_rodofages.png"
+  },
+  "6662": {
+   "name": "얼어붙은 건틀릿",
+   "nameEn": "Iceborn Gauntlet",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6662_tank_t3_iceborngauntlet.png"
+  },
+  "6664": {
+   "name": "공허한 광휘",
+   "nameEn": "Hollow Radiance",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6664_hollowradiance.png"
+  },
+  "6665": {
+   "name": "해신 작쇼",
+   "nameEn": "Jak'Sho, The Protean",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6665_tank_t4_jakshotheprotean.png"
+  },
+  "6672": {
+   "name": "크라켄 학살자",
+   "nameEn": "Kraken Slayer",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6672_marksman_t4_behemothslayer.png"
+  },
+  "6673": {
+   "name": "불멸의 철갑궁",
+   "nameEn": "Immortal Shieldbow",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6673_marksman_t4_crimsonshieldbow.png"
+  },
+  "6675": {
+   "name": "나보리 명멸검",
+   "nameEn": "Navori Flickerblade",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6675_navoriflickerblade.png"
+  },
+  "6676": {
+   "name": "징수의 총",
+   "nameEn": "The Collector",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6676_marksman_t3_thecollector.png"
+  },
+  "6692": {
+   "name": "월식",
+   "nameEn": "Eclipse",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6692_assassin_t4_eclipse.png"
+  },
+  "6694": {
+   "name": "세릴다의 원한",
+   "nameEn": "Serylda's Grudge",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6694_assasin_t3_seryldasgrudge.png"
+  },
+  "6695": {
+   "name": "독사의 송곳니",
+   "nameEn": "Serpent's Fang",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6695_assassin_t3_serpentsfang.png"
+  },
+  "6696": {
+   "name": "원칙의 원형낫",
+   "nameEn": "Axiom Arc",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6696_axiomarc.png"
+  },
+  "6698": {
+   "name": "불경한 히드라",
+   "nameEn": "Profane Hydra",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6698_profanehydra.png"
+  },
+  "6699": {
+   "name": "벼락폭풍검",
+   "nameEn": "Voltaic Cyclosword",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6699_voltaiccyclosword.png"
+  },
+  "8010": {
+   "name": "핏빛 저주",
+   "nameEn": "Bloodletter's Curse",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/8010_bloodletterscurse.png"
+  },
+  "8020": {
+   "name": "심연의 가면",
+   "nameEn": "Abyssal Mask",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/8020_tank_t3_abyssalmask.png"
+  },
+  "123430": {
+   "name": "파멸의식 고서",
+   "nameEn": "Rite of Ruin",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3430_riteofruin.png"
+  },
+  "124011": {
+   "name": "꽃피는 새벽의 검",
+   "nameEn": "Sword of Blossoming Dawn",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/4011_swordofblossomingdawn.png"
+  },
+  "126697": {
+   "name": "오만",
+   "nameEn": "Hubris",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6697_hubris.png"
+  },
+  "226668": {
+   "name": "궁극의 히드라",
+   "nameEn": "Ultra Hydra",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/kiwi/aram_ultimatehydra_64.png"
+  }
+ },
+ "augItems": {
+  "1318": [
+   3157
+  ],
+  "1319": [
+   3068,
+   6664
+  ],
+  "1320": [
+   6676
+  ],
+  "1336": [
+   3031
+  ],
+  "1379": [
+   4011
+  ],
+  "1996": [
+   3057
+  ],
+  "2140": [
+   3074
+  ],
+  "2143": [
+   6610
+  ],
+  "2157": [
+   6333
+  ],
+  "3150": [
+   4646
+  ],
+  "7007": [
+   3128
+  ],
+  "7009": [
+   4402
+  ]
+ }
+}

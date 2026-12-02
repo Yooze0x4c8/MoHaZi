@@ -296,9 +296,62 @@ const STAT_TYPES = {
   tank: ['tank'], engage: ['tank', 'support'], cclock: ['tank', 'support', 'ap'], enchanter: ['support'], healdmg: ['support']
 }
 const champStats = JSON.parse(readFileSync(new URL('../data/champ-stats.json', import.meta.url), 'utf8')).champs
+const typeOf = (alias, preset) => (STAT_TYPES[preset] ?? []).find((t) => champStats[alias]?.[t])
 const statsOf = (alias, preset) => {
-  const type = (STAT_TYPES[preset] ?? []).find((t) => champStats[alias]?.[t])
+  const type = typeOf(alias, preset)
   return type && { good: champStats[alias][type].good, bad: champStats[alias][type].bad }
+}
+
+// 추천 아이템 (순서 없음). 기본 = 그 챔피언·빌드 유형의 통계 아이템, 없으면 그 유형에서 여러 챔피언이 가장 많이 가는 6개
+const commonItems = {}
+for (const type of new Set(Object.values(STAT_TYPES).flat())) {
+  const n = {}
+  for (const c of Object.values(champStats)) for (const id of c[type]?.items ?? []) n[id] = (n[id] ?? 0) + 1
+  commonItems[type] = Object.entries(n).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([id]) => +id)
+}
+// 공통 아이템을 가져올 유형이 첫 유형과 다른 빌드 (평타 전사의 'ad' 공통은 원딜 아이템이라 맞지 않는다)
+const COMMON_TYPE = { fighter: 'ad_bruiser' }
+const coreItems = (alias, preset) => {
+  const type = typeOf(alias, preset)
+  return type ? { items: champStats[alias][type].items } : { items: commonItems[COMMON_TYPE[preset] ?? STAT_TYPES[preset][0]], itemsCommon: true }
+}
+
+// 증강을 고르면 더할 아이템. champs가 없으면 모든 챔피언. 아이템은 한국어 이름(CommunityDragon), 없는 이름이면 멈춘다
+// 통계 사이트의 '그 증강을 골랐을 때 따로 사는 아이템'은 챔피언별로 자동으로 더해진다. 여기엔 그 밖의 것만 적는다
+const AUG_ITEMS = [
+  // 업그레이드 증강: 그 아이템을 산다 (눈덩이 업그레이드는 아이템이 아니고, 즈롯 차원문은 지금 상점에 없다)
+  { aug: 1318, items: ['존야의 모래시계'] },
+  { aug: 1319, items: ['태양불꽃 방패', '공허한 광휘'] },
+  { aug: 1320, items: ['징수의 총'] },
+  { aug: 1336, items: ['무한의 대검'] },
+  { aug: 1379, items: ['꽃피는 새벽의 검'] },
+  { aug: 1996, items: ['광휘의 검'] },
+  { aug: 2140, items: ['굶주린 히드라'] },
+  { aug: 2143, items: ['갈라진 하늘'] },
+  { aug: 2157, items: ['죽음의 무도'] },
+  { aug: 3150, items: ['폭풍 쇄도'] },
+  { aug: 7007, items: ['죽음불꽃 손아귀'] },
+  { aug: 7009, items: ['활력증진의 펜던트'] },
+  // 챔피언별
+  { aug: 3086, champs: ['Volibear'], items: ['스태틱의 단검'] },   // 벌이다!!!: 스태틱 전류가 벌을 터뜨린다
+  { aug: 1029, champs: ['TahmKench'], items: ['황혼과 새벽'] }      // 환영 무기
+]
+
+const itemList = (l) => fetch(`https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/${l}/v1/items.json`).then((r) => r.json())
+const [itemsKo, itemsEn] = await Promise.all([itemList('ko_kr'), itemList('default')])
+const itemId = (name) => {
+  const ids = itemsKo.filter((i) => i.name === name).map((i) => i.id).sort((a, b) => a - b)   // 같은 이름이 여러 모드에 있다 → 가장 작은(기본) ID
+  if (!ids.length) throw new Error(`없는 아이템: ${name}`)
+  return ids[0]
+}
+const rules = AUG_ITEMS.map((r) => ({ ...r, ids: r.items.map(itemId) }))
+const augItemsOf = (alias, preset) => {
+  const type = typeOf(alias, preset)
+  const m = {}
+  const add = (aug, ids) => { m[aug] = [...new Set([...(m[aug] ?? []), ...ids])] }
+  if (type) for (const [aug, ids] of Object.entries(champStats[alias][type].sig ?? {})) add(aug, ids)
+  for (const r of rules) if (r.champs?.includes(alias)) add(r.aug, r.ids)
+  return m
 }
 
 // 표에 없는 새 챔피언은 역할군으로 기본 빌드 하나
@@ -337,16 +390,35 @@ for (const c of champs) {
       ban: Object.fromEntries(Object.entries(BAN)
         .filter(([, b]) => b.champs?.includes(c.alias) || (b.presets?.includes(preset) && !b.except?.includes(c.alias)))
         .map(([id, b]) => [id, b.why])),
-      ...(statsOf(c.alias, preset) && { stats: statsOf(c.alias, preset) })
+      ...(statsOf(c.alias, preset) && { stats: statsOf(c.alias, preset) }),
+      ...coreItems(c.alias, preset),
+      augItems: augItemsOf(c.alias, preset)
     }
   })
   out[c.alias] = { name: c.name, nameEn: nameEn.get(c.id) ?? c.alias, builds }
 }
-const unknown = [...Object.keys(BUILDS), ...Object.keys(MUST), ...Object.values(BAN).flatMap((b) => [...(b.champs ?? []), ...(b.except ?? [])])]
+const unknown = [...Object.keys(BUILDS), ...Object.keys(MUST), ...Object.values(BAN).flatMap((b) => [...(b.champs ?? []), ...(b.except ?? [])]),
+  ...rules.flatMap((r) => r.champs ?? [])]
   .filter((a) => !out[a])
 if (unknown.length) throw new Error(`표에만 있고 챔피언 목록에 없음: ${unknown.join(', ')}`)
 
 writeFileSync(new URL('../data/builds.json', import.meta.url), JSON.stringify(out, null, 1) + '\n')
+
+// data/items.json: 쓰이는 아이템의 이름·아이콘 + 모든 챔피언 공통 증강 → 아이템
+const augItems = {}
+for (const r of rules) if (!r.champs) augItems[r.aug] = [...new Set([...(augItems[r.aug] ?? []), ...r.ids])]
+const used = new Set([...Object.values(augItems).flat(),
+  ...Object.values(out).flatMap((c) => c.builds.flatMap((b) => [...b.items, ...Object.values(b.augItems).flat()]))])
+const enName = new Map(itemsEn.map((i) => [i.id, i.name]))
+const ICON = 'https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/'
+const items = {}
+for (const id of [...used].sort((a, b) => a - b)) {
+  const it = itemsKo.find((i) => i.id === id)
+  if (!it) { console.log(`아이템 정보 없음: ${id}`); continue }
+  items[id] = { name: it.name, nameEn: enName.get(id) ?? it.name, icon: ICON + it.iconPath.replace('/lol-game-data/assets/', '').toLowerCase() }
+}
+writeFileSync(new URL('../data/items.json', import.meta.url), JSON.stringify({ items, augItems }, null, 1) + '\n')
+console.log(`아이템 ${Object.keys(items).length}개 → data/items.json`)
 const n = Object.values(out).reduce((s, c) => s + c.builds.length, 0)
 console.log(`챔피언 ${champs.length}명, 빌드 ${n}개 → data/builds.json`)
 if (guessed.length) console.log(`표에 없어 역할군으로 정함: ${guessed.join(', ')}`)

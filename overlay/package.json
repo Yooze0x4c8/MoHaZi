@@ -6,7 +6,7 @@
     "dev": "electron-vite dev",
     "build": "electron-vite build",
     "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --no-warnings --test src/engine/engine.test.ts src/engine/search.test.ts src/engine/match.test.ts src/capture/recognize.test.ts",
+    "test": "node --experimental-strip-types --no-warnings --test src/engine/engine.test.ts src/engine/search.test.ts src/engine/match.test.ts src/engine/items.test.ts src/capture/recognize.test.ts",
     "dist": "electron-vite build && electron-builder --win nsis --publish never",
     "release": "electron-vite build && electron-builder --win nsis --publish always",
     "dist:mac": "electron-vite build && electron-builder --mac --publish never"

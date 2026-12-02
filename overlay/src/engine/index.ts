@@ -13,6 +13,9 @@ export type Build = {
   ban?: Record<number, [string, string]>   // 이 챔피언에게 맞지 않는 증강 → C 고정, [이유, 영어 이유]
   stats?: { good: number[]; bad: number[] }   // 이 챔피언·빌드 유형에서 잘 맞는 증강(순위순)·안 맞는 증강 (통계 사이트)
   tiers?: Record<number, Grade>               // 증강 전체 티어 (data/tiers.json, 화면에서 붙인다)
+  items?: number[]                            // 기본 추천 아이템 (순서 없음)
+  itemsCommon?: boolean                       // 이 챔피언 통계가 없어 빌드 유형 공통 아이템을 쓴 경우
+  augItems?: Record<number, number[]>         // 이 챔피언이 그 증강을 고르면 더할 아이템
 }
 
 export type Tags = Record<number, string[]>   // 증강 ID → 태그 (data/tags.json)

@@ -26,14 +26,18 @@ const P = {
   tank:      { want: { tank: 1, resist: 0.8, cc: 0.7, shield: 0.4, heal: 0.4, ability_haste: 0.4 }, avoid: ['crit'] },
   aptank:    { want: { tank: 0.9, ap: 0.6, burn: 0.6, resist: 0.5, cc: 0.5 }, avoid: ['crit'] },
   engage:    { want: { cc: 1, tank: 0.8, resist: 0.6, support: 0.6, shield: 0.3, ms: 0.3 }, avoid: ['crit'] },
-  enchanter: { want: { support: 1, heal: 0.9, shield: 0.9, ability_haste: 0.7, ap: 0.5, ms: 0.3 }, avoid: ['ad', 'crit'] }
+  enchanter: { want: { support: 1, heal: 0.9, shield: 0.9, ability_haste: 0.7, ap: 0.5, ms: 0.3 }, avoid: ['ad', 'crit'] },
+  // 회복·보호막 계수를 키워 황홀한 나비·자비의 일격으로 딜을 넣는다
+  healdmg:   { want: { heal_dmg: 1, heal: 0.8, shield: 0.8, support: 0.6, ap: 0.6, ability_haste: 0.5, attack_speed: 0.3 }, avoid: ['ad', 'crit'], must: [3163, 2133] },
+  // 무한 반복·대마법사로 쿨을 줄여 기절·에어본을 계속 건다
+  cclock:    { want: { ability_haste: 1, cc: 1, tank: 0.5, ap: 0.4, resist: 0.3 }, avoid: ['crit'], must: [1388, 2087] }
 }
 
 const NAME = {
   crit: '치명타', onhit: '적중', aponhit: 'AP 적중', lethality: '물리 관통', adcaster: '스킬 물리',
   bruiser: '브루저', fighter: '평타 전사', burst: 'AP 폭딜', mage: 'AP 마법사', artillery: 'AP 포킹',
   apassassin: 'AP 암살', apbruiser: 'AP 브루저', apult: 'AP 무한궁', tank: '탱커', aptank: 'AP 탱커',
-  engage: '이니시 서폿', enchanter: '보호 서폿'
+  engage: '이니시 서폿', enchanter: '보호 서폿', healdmg: '회복 딜 서폿', cclock: 'CC 무한'
 }
 
 // 패널에 보이는 한 줄 설명
@@ -46,7 +50,8 @@ const DESC = {
   apassassin: '주문력과 돌진으로 파고들어 끊어요', apbruiser: '주문력과 회복으로 버티며 싸워요',
   apult: '궁 쿨감을 쌓아 궁을 쉬지 않고 깔아요', tank: '체력과 방어 증강으로 앞을 막아요',
   aptank: '체력에 주문력을 더해 버티며 피해를 줘요', engage: '군중 제어와 체력으로 싸움을 열어요',
-  enchanter: '회복과 보호막으로 아군을 지켜요'
+  enchanter: '회복과 보호막으로 아군을 지켜요', healdmg: '회복·보호막을 키워 나비·자비의 일격으로 딜을 넣어요',
+  cclock: '무한 반복·대마법사로 쿨을 줄여 기절·에어본을 계속 걸어요'
 }
 
 // 영어판 (롤 클라이언트가 영어일 때). 위 NAME·DESC와 같은 키
@@ -54,7 +59,7 @@ const NAME_EN = {
   crit: 'Crit', onhit: 'On-hit', aponhit: 'AP On-hit', lethality: 'Lethality', adcaster: 'AD Caster',
   bruiser: 'Bruiser', fighter: 'Auto Fighter', burst: 'AP Burst', mage: 'AP Mage', artillery: 'AP Poke',
   apassassin: 'AP Assassin', apbruiser: 'AP Bruiser', apult: 'AP Infinite Ult', tank: 'Tank', aptank: 'AP Tank',
-  engage: 'Engage Support', enchanter: 'Enchanter'
+  engage: 'Engage Support', enchanter: 'Enchanter', healdmg: 'Heal-Damage Support', cclock: 'Infinite CC'
 }
 const DESC_EN = {
   crit: 'Crit augments make every auto hit hard', onhit: 'Attack speed and on-hit power up your autos',
@@ -65,13 +70,14 @@ const DESC_EN = {
   apassassin: 'AP and dashes to dive and pick off', apbruiser: 'AP and healing to fight while tanking',
   apult: 'Stack ult haste and keep casting your ult', tank: 'Health and defensive augments to hold the front',
   aptank: 'Health plus AP to tank and deal damage', engage: 'Crowd control and health to start fights',
-  enchanter: 'Heals and shields to protect allies'
+  enchanter: 'Heals and shields to protect allies', healdmg: 'Boost heals and shields, then deal damage with Butterfly and Mercy',
+  cclock: 'Cut cooldowns with Infinite Recursion or Archmage to chain stuns and knock-ups'
 }
 // 표에 직접 쓴 이름·설명의 영어판
 const CUSTOM_EN = {
   '궁 쿨감을 쌓아 궁을 계속 깔아요. 대마법사를 노리면 E는 1레벨만 찍어 두세요': 'Stack ult haste and keep casting your ult. Going for Archmage? Keep E at level 1',
   'AP 코르키': 'AP Corki', 'AP 이즈리얼': 'AP Ezreal', '치명타 배럴': 'Crit Barrel', 'AP 카이사': "AP Kai'Sa",
-  'AP 상자': 'AP Boxes', '치명타 전사': 'Crit Fighter', '흡혈 AP': 'Sustain AP'
+  'AP 상자': 'AP Boxes', '치명타 전사': 'Crit Fighter', '흡혈 AP': 'Sustain AP', 'AP 미스 포츈': 'AP Miss Fortune'
 }
 const en = (ko) => { if (!CUSTOM_EN[ko]) throw new Error(`영어판 없음: ${ko}`); return CUSTOM_EN[ko] }
 
@@ -82,19 +88,19 @@ const BUILDS = {
   Ahri: [['apassassin', { heal: 0.3 }], ['burst']],
   Akali: [['apassassin'], ['apbruiser']],
   Akshan: [['crit', { on_hit: 0.4 }], ['lethality'], ['onhit']],
-  Alistar: [['engage', { heal: 0.4 }], ['aptank']],
+  Alistar: [['engage', { heal: 0.4 }], ['aptank'], ['cclock']],
   Ambessa: [['bruiser', { dash: 0.7 }], ['lethality']],
-  Amumu: [['aptank'], ['burst']],
+  Amumu: [['aptank'], ['burst'], ['cclock']],
   Anivia: [['mage', { cc: 0.6 }], ['aptank']],
-  Annie: [['burst'], ['aptank', { cc: 0.7 }], ['mage']],
+  Annie: [['burst'], ['aptank', { cc: 0.7 }], ['mage'], ['cclock']],
   Aphelios: [['crit'], ['lethality']],
   Ashe: [['crit', { cc: 0.5 }], ['onhit'], ['apult', { ap: 0.8 }, undefined, '궁 쿨감을 쌓아 궁을 계속 깔아요. 대마법사를 노리면 E는 1레벨만 찍어 두세요']],
   AurelionSol: [['mage', { stack: 1 }], ['burst']],
   Aurora: [['apassassin', { dash: 0.5 }], ['mage']],
   Azir: [['mage', { summon: 0.6, attack_speed: 0.5 }], ['aponhit']],
-  Bard: [['enchanter', { ms: 0.6, cc: 0.6, stack: 0.4 }], ['aponhit'], ['aptank']],
+  Bard: [['enchanter', { ms: 0.6, cc: 0.6, stack: 0.4 }], ['aponhit'], ['aptank'], ['healdmg']],
   Belveth: [['fighter', { attack_speed: 1, stack: 0.5 }], ['bruiser']],
-  Blitzcrank: [['engage'], ['aptank'], ['burst']],
+  Blitzcrank: [['engage'], ['aptank'], ['burst'], ['cclock']],
   Brand: [['mage', { burn: 1 }], ['burst']],
   Braum: [['engage', { shield: 0.7 }], ['tank']],
   Briar: [['bruiser', { attack_speed: 0.6, heal: 0.8 }], ['lethality'], ['fighter']],
@@ -114,7 +120,7 @@ const BUILDS = {
   FiddleSticks: [['mage', { cc: 0.6 }], ['burst'], ['aptank']],
   Fiora: [['fighter', { true_dmg: 0.6, heal: 0.6 }], ['bruiser']],
   Fizz: [['apassassin'], ['aptank'], ['burst']],
-  Galio: [['aptank'], ['burst']],
+  Galio: [['aptank'], ['burst'], ['cclock']],
   Gangplank: [['crit', { ability_haste: 0.4 }, '치명타 배럴'], ['apult', { ap: 0.8 }, undefined, '궁 쿨감을 쌓아 궁을 계속 깔아요. 대마법사를 노리면 E는 1레벨만 찍어 두세요'], ['lethality']],
   Garen: [['bruiser', { crit: 0.4, ms: 0.4 }], ['crit'], ['tank']],
   Gnar: [['bruiser', { tank: 0.7 }], ['onhit'], ['tank']],
@@ -126,8 +132,8 @@ const BUILDS = {
   Hwei: [['artillery'], ['mage'], ['burst']],
   Illaoi: [['bruiser', { heal: 0.6 }], ['tank']],
   Irelia: [['fighter', { on_hit: 1, dash: 0.6 }], ['bruiser']],
-  Ivern: [['enchanter', { summon: 0.5 }], ['aptank'], ['mage']],
-  Janna: [['enchanter', { shield: 1 }], ['mage']],
+  Ivern: [['enchanter', { summon: 0.5 }], ['aptank'], ['mage'], ['healdmg']],
+  Janna: [['enchanter', { shield: 1 }], ['mage'], ['healdmg'], ['cclock']],
   JarvanIV: [['bruiser', { cc: 0.5 }], ['lethality'], ['tank']],
   Jax: [['fighter'], ['aponhit'], ['bruiser']],
   Jayce: [['adcaster'], ['lethality']],
@@ -136,7 +142,7 @@ const BUILDS = {
   KSante: [['tank', { resist: 0.9 }], ['bruiser']],
   Kaisa: [['onhit', { crit: 0.4 }], ['aponhit', {}, 'AP 카이사'], ['crit']],
   Kalista: [['onhit', { dash: 0.5 }], ['crit']],
-  Karma: [['enchanter', { ap: 0.6 }], ['mage']],
+  Karma: [['enchanter', { ap: 0.6 }], ['mage'], ['healdmg']],
   Karthus: [['mage', { ult: 0.6 }], ['burst'], ['aptank']],
   Kassadin: [['apassassin', { ability_haste: 0.6 }], ['mage']],
   Katarina: [['apassassin', { on_hit: 0.4 }], ['aponhit'], ['lethality']],
@@ -149,55 +155,55 @@ const BUILDS = {
   KogMaw: [['onhit', { range: 0.6 }], ['artillery'], ['aponhit']],
   Leblanc: [['apassassin'], ['mage']],
   LeeSin: [['bruiser'], ['lethality'], ['tank']],
-  Leona: [['engage'], ['aptank']],
+  Leona: [['engage'], ['aptank'], ['cclock']],
   Lillia: [['apbruiser', { ms: 0.7 }], ['mage'], ['burst']],
-  Lissandra: [['mage', { cc: 0.8 }], ['burst'], ['aptank']],
+  Lissandra: [['mage', { cc: 0.8 }], ['burst'], ['aptank'], ['cclock']],
   // ponytail: Locke·Zaahen은 CommunityDragon 역할군만 보고 정함. 직접 해 보고 고친다
   Locke: [['apassassin'], ['burst']],
   Lucian: [['crit', { dash: 0.4 }], ['lethality'], ['onhit']],
-  Lulu: [['enchanter', { shield: 1, attack_speed: 0.3 }], ['mage'], ['aponhit']],
-  Lux: [['artillery', { shield: 0.3 }], ['enchanter'], ['burst']],
+  Lulu: [['enchanter', { shield: 1, attack_speed: 0.3 }], ['mage'], ['aponhit'], ['healdmg']],
+  Lux: [['artillery', { shield: 0.3 }], ['enchanter'], ['burst'], ['healdmg'], ['cclock']],
   Malphite: [['tank', { resist: 0.9 }], ['burst'], ['aptank']],
   Malzahar: [['mage', { summon: 0.6 }], ['aptank']],
   Maokai: [['tank', { heal: 0.5 }], ['aptank']],
   MasterYi: [['fighter', { true_dmg: 0.4 }], ['crit'], ['onhit']],
   Mel: [['mage'], ['burst'], ['artillery']],
-  Milio: [['enchanter'], ['mage']],
-  MissFortune: [['crit', { ult: 0.4 }], ['lethality', { ult: 0.6 }]],
+  Milio: [['enchanter'], ['mage'], ['healdmg']],
+  MissFortune: [['crit', { ult: 0.4 }], ['lethality', { ult: 0.6 }], ['burst', { ult: 0.6 }, 'AP 미스 포츈']],
   MonkeyKing: [['bruiser', { crit: 0.4 }], ['crit'], ['tank']],
   Mordekaiser: [['apbruiser', { shield: 0.5 }], ['aptank']],
-  Morgana: [['mage', { cc: 0.8, shield: 0.4 }], ['aptank'], ['burst']],
+  Morgana: [['mage', { cc: 0.8, shield: 0.4 }], ['aptank'], ['burst'], ['cclock']],
   Naafiri: [['lethality'], ['bruiser']],
-  Nami: [['enchanter'], ['mage']],
+  Nami: [['enchanter'], ['mage'], ['healdmg']],
   Nasus: [['bruiser', { stack: 1, tank: 0.5 }], ['tank']],
-  Nautilus: [['engage'], ['aptank']],
-  Neeko: [['burst'], ['mage'], ['aptank']],
+  Nautilus: [['engage'], ['aptank'], ['cclock']],
+  Neeko: [['burst'], ['mage'], ['aptank'], ['cclock']],
   Nidalee: [['burst', { range: 0.6 }], ['enchanter']],
   Nilah: [['crit', { heal: 0.5, range: 0 }], ['fighter']],
   Nocturne: [['bruiser', { attack_speed: 0.4 }], ['lethality'], ['fighter']],
   Nunu: [['aptank'], ['burst']],
   Olaf: [['bruiser', { attack_speed: 0.4 }], ['tank'], ['fighter']],
-  Orianna: [['mage', { shield: 0.4 }], ['burst'], ['enchanter']],
+  Orianna: [['mage', { shield: 0.4 }], ['burst'], ['enchanter'], ['healdmg']],
   Ornn: [['tank', { item: 0.5 }], ['aptank']],
   Pantheon: [['lethality'], ['bruiser']],
   Poppy: [['tank', { cc: 0.7 }], ['lethality']],
   Pyke: [['lethality', { support: 0.4 }], ['bruiser']],
   Qiyana: [['lethality'], ['bruiser']],
   Quinn: [['lethality', { range: 0.3 }], ['crit'], ['onhit']],
-  Rakan: [['engage', { ap: 0.5, ms: 0.5, shield: 0.6 }], ['enchanter'], ['burst']],
-  Rammus: [['tank', { resist: 1, ms: 0.6 }], ['aptank']],
+  Rakan: [['engage', { ap: 0.5, ms: 0.5, shield: 0.6 }], ['enchanter'], ['burst'], ['healdmg'], ['cclock']],
+  Rammus: [['tank', { resist: 1, ms: 0.6 }], ['aptank'], ['cclock']],
   RekSai: [['bruiser'], ['lethality']],
-  Rell: [['engage'], ['aptank']],
+  Rell: [['engage'], ['aptank'], ['cclock']],
   Renata: [['enchanter', { cc: 0.5 }], ['mage']],
   Renekton: [['bruiser'], ['lethality']],
   Rengar: [['lethality'], ['crit'], ['bruiser']],
   Riven: [['bruiser', { dash: 0.7, shield: 0.4 }], ['lethality']],
   Rumble: [['apbruiser', { burn: 0.8 }], ['burst'], ['aptank']],
-  Ryze: [['mage', { ability_haste: 1, tank: 0.4 }], ['aptank']],
+  Ryze: [['mage', { ability_haste: 1, tank: 0.4 }], ['aptank'], ['cclock']],
   Samira: [['crit', { dash: 0.5, heal: 0.4 }], ['lethality']],
   Sejuani: [['tank'], ['aptank']],
-  Senna: [['crit', { stack: 0.6, range: 0.6 }], ['enchanter'], ['lethality']],
-  Seraphine: [['enchanter', { ap: 0.8 }], ['mage'], ['artillery']],
+  Senna: [['crit', { stack: 0.6, range: 0.6 }], ['enchanter'], ['lethality'], ['healdmg']],
+  Seraphine: [['enchanter', { ap: 0.8 }], ['mage'], ['artillery'], ['healdmg']],
   Sett: [['bruiser', { tank: 0.6 }], ['tank']],
   Shaco: [['lethality'], ['mage', { summon: 0.8 }, 'AP 상자'], ['crit']],
   Shen: [['tank', { support: 0.5, shield: 0.4 }], ['bruiser']],
@@ -207,17 +213,17 @@ const BUILDS = {
   Sivir: [['crit', { on_hit: 0.3 }], ['lethality']],
   Skarner: [['tank', { cc: 0.8 }], ['bruiser']],
   Smolder: [['adcaster', { stack: 1, burn: 0.4 }], ['crit']],
-  Sona: [['enchanter', { ap: 0.6 }], ['mage'], ['aponhit']],
-  Soraka: [['enchanter', { heal: 1 }], ['mage']],
+  Sona: [['enchanter', { ap: 0.6 }], ['mage'], ['aponhit'], ['healdmg']],
+  Soraka: [['enchanter', { heal: 1 }], ['mage'], ['healdmg']],
   Swain: [['apbruiser', { heal: 0.8, tank: 0.6 }], ['mage'], ['aptank']],
   Sylas: [['apbruiser', { ult: 0.6 }], ['apassassin'], ['aptank']],
   Syndra: [['burst'], ['mage']],
   TahmKench: [['tank', { heal: 0.6, shield: 0.5 }], ['aptank']],
   Taliyah: [['mage'], ['burst']],
   Talon: [['lethality'], ['bruiser']],
-  Taric: [['engage', { heal: 0.6, shield: 0.6 }], ['enchanter']],
+  Taric: [['engage', { heal: 0.6, shield: 0.6 }], ['enchanter'], ['healdmg'], ['cclock']],
   Teemo: [['aponhit', { burn: 0.6 }], ['onhit'], ['mage']],
-  Thresh: [['engage'], ['aptank'], ['enchanter']],
+  Thresh: [['engage'], ['aptank'], ['enchanter'], ['cclock']],
   Tristana: [['crit'], ['lethality'], ['burst']],
   Trundle: [['fighter', { heal: 0.6, tank: 0.5 }], ['tank']],
   Tryndamere: [['fighter', { crit: 1, on_hit: 0.3 }, '치명타 전사'], ['bruiser']],
@@ -227,7 +233,7 @@ const BUILDS = {
   Urgot: [['bruiser', { tank: 0.7 }], ['tank']],
   Varus: [['adcaster', { range: 0.6 }], ['onhit'], ['aponhit']],
   Vayne: [['onhit', { true_dmg: 0.6, crit: 0.5 }], ['crit']],
-  Veigar: [['burst', { stack: 1 }], ['mage'], ['aptank']],
+  Veigar: [['burst', { stack: 1 }], ['mage'], ['aptank'], ['cclock']],
   Velkoz: [['artillery', { true_dmg: 0.6 }], ['burst'], ['mage']],
   Vex: [['burst'], ['mage']],
   Vi: [['bruiser'], ['lethality']],
@@ -243,7 +249,7 @@ const BUILDS = {
   Yone: [['crit', { dash: 0.5, attack_speed: 0.8, range: 0 }], ['bruiser']],
   Yorick: [['bruiser', { summon: 1 }], ['tank']],
   Yunara: [['onhit', { crit: 0.6 }], ['crit']],
-  Yuumi: [['enchanter'], ['mage']],
+  Yuumi: [['enchanter'], ['mage'], ['healdmg']],
   Zaahen: [['bruiser'], ['lethality']],
   Zac: [['tank', { heal: 0.6 }], ['aptank']],
   Zed: [['lethality'], ['bruiser']],
@@ -282,6 +288,19 @@ const BAN = {
 // 챔피언 모든 빌드의 필수 증강 (S)
 const MUST = { Katarina: [1112] }   // 궁극의 저지 불가: 궁 도중 끊기지 않는다
 
+// 우리 빌드 종류 → 통계 사이트 빌드 유형 (앞에서부터 그 챔피언에게 있는 첫 유형). data/champ-stats.json은 tools/fetch-stats.mjs가 만든다
+const STAT_TYPES = {
+  burst: ['ap'], mage: ['ap'], artillery: ['ap'], apassassin: ['ap'], apult: ['ap'], aponhit: ['mixed', 'ap'],
+  apbruiser: ['ap_bruiser', 'ap'], aptank: ['ap_bruiser', 'tank'],
+  crit: ['ad'], onhit: ['ad', 'mixed'], lethality: ['ad'], adcaster: ['ad'], fighter: ['ad', 'ad_bruiser'], bruiser: ['ad_bruiser', 'ad'],
+  tank: ['tank'], engage: ['tank', 'support'], cclock: ['tank', 'support', 'ap'], enchanter: ['support'], healdmg: ['support']
+}
+const champStats = JSON.parse(readFileSync(new URL('../data/champ-stats.json', import.meta.url), 'utf8')).champs
+const statsOf = (alias, preset) => {
+  const type = (STAT_TYPES[preset] ?? []).find((t) => champStats[alias]?.[t])
+  return type && { good: champStats[alias][type].good, bad: champStats[alias][type].bad }
+}
+
 // 표에 없는 새 챔피언은 역할군으로 기본 빌드 하나
 const BY_ROLE = { marksman: 'crit', mage: 'mage', assassin: 'lethality', fighter: 'bruiser', tank: 'tank', support: 'enchanter' }
 
@@ -313,11 +332,12 @@ for (const c of champs) {
       style: i === 0 ? 'meta' : 'fun',
       default: i === 0,
       wantTags,
-      mustHave: MUST[c.alias] ?? [],
+      mustHave: [...(MUST[c.alias] ?? []), ...(p.must ?? [])],
       avoidTags: p.avoid.filter((t) => !(t in extra)),
       ban: Object.fromEntries(Object.entries(BAN)
         .filter(([, b]) => b.champs?.includes(c.alias) || (b.presets?.includes(preset) && !b.except?.includes(c.alias)))
-        .map(([id, b]) => [id, b.why]))
+        .map(([id, b]) => [id, b.why])),
+      ...(statsOf(c.alias, preset) && { stats: statsOf(c.alias, preset) })
     }
   })
   out[c.alias] = { name: c.name, nameEn: nameEn.get(c.id) ?? c.alias, builds }

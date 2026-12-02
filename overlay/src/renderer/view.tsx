@@ -8,15 +8,17 @@ import BUILDS_JSON from '../../../data/builds.json'
 import TAGS_JSON from '../../../data/tags.json'
 import AUGMENTS_JSON from '../../../data/augments.json'
 import TIPS_JSON from '../../../data/tips.json'
+import TIERS_JSON from '../../../data/tiers.json'
 import { LANG, t } from './i18n'
 
 // 데이터는 두 언어를 함께 들고 있다 (nameEn 등). 여기서 화면 언어 쪽으로 골라 둔다
 const en = LANG === 'en'
 type RawBuild = Build & { nameEn?: string; descEn?: string }
+const TIERS = TIERS_JSON.tiers as unknown as Build['tiers']   // 증강 전체 티어: 모든 빌드가 같은 표를 본다
 export const BUILDS: Record<string, { name: string; builds: Build[] }> = Object.fromEntries(
   Object.entries(BUILDS_JSON as unknown as Record<string, { name: string; nameEn?: string; builds: RawBuild[] }>).map(([alias, c]) => [alias, {
     name: en ? c.nameEn ?? c.name : c.name,
-    builds: c.builds.map(({ nameEn, descEn, ...b }) => (en ? { ...b, name: nameEn ?? b.name, desc: descEn ?? b.desc } : b))
+    builds: c.builds.map(({ nameEn, descEn, ...b }) => ({ ...b, tiers: TIERS, ...(en && { name: nameEn ?? b.name, desc: descEn ?? b.desc }) }))
   }]))
 const TAGS = TAGS_JSON.tags as unknown as Tags
 const LABELS = (en ? TAGS_JSON.labelsEn : TAGS_JSON.labels) as Labels

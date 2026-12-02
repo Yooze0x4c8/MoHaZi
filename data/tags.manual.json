@@ -105,7 +105,7 @@
   "2100": ["ability_haste"],
   "2102": ["damage", "burn"],
   "2103": ["range", "item"],
-  "2104": ["damage"],
+  "2104": ["damage", "heal_dmg", "heal", "shield", "support"],
   "2107": ["damage", "ms"],
   "2109": ["dash"],
   "2111": ["damage", "on_hit"],

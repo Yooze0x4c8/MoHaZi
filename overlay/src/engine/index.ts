@@ -11,6 +11,8 @@ export type Build = {
   mustHave: number[]
   avoidTags: string[]
   ban?: Record<number, [string, string]>   // 이 챔피언에게 맞지 않는 증강 → C 고정, [이유, 영어 이유]
+  stats?: { good: number[]; bad: number[] }   // 이 챔피언·빌드 유형에서 잘 맞는 증강(순위순)·안 맞는 증강 (통계 사이트)
+  tiers?: Record<number, Grade>               // 증강 전체 티어 (data/tiers.json, 화면에서 붙인다)
 }
 
 export type Tags = Record<number, string[]>   // 증강 ID → 태그 (data/tags.json)
@@ -26,11 +28,17 @@ const COMBOS: { when: number; tag?: string; id?: number; kinds?: string[]; min: 
   { when: 3086, id: 1379, kinds: ['enchanter', 'engage'], min: 'A' }
 ]
 
-// 기획서 출발값. stat은 M4 전까지 없으므로 그 몫을 fit·syn 비율대로 나눠 준다
-const WEIGHTS = { fun: { fit: 0.8, syn: 0.1 }, meta: { fit: 0.5, syn: 0.1 } }
+// 기획서 출발값. fit·syn은 둘의 비율로 쓰고(통계 없을 때와 등급 구간이 같게), stat은 그 위에 더한다
+const WEIGHTS = { fun: { fit: 0.8, syn: 0.1, stat: 0.1 }, meta: { fit: 0.5, syn: 0.1, stat: 0.4 } }
 const MUST_BONUS = 1
 const AVOID_PENALTY = 1
 const SYN_PER_TAG = 0.5
+// 통계 점수: 전체 티어 + 이 챔피언 순위 (잘 맞는 1위 1.0, 한 칸마다 −0.05 / 안 맞음 −1)
+// ponytail: 통계 사이트 순위·티어로 승률을 대신한다. M4 통계가 생기면 승률로 바꾼다
+const TIER_STAT: Record<Grade, number> = { S: 0.3, A: 0.15, B: 0, C: -0.3 }
+const RANK_TOP = 1
+const RANK_STEP = 0.05
+const BAD_STAT = -1
 // ponytail: 등급 구간 임시값, 플레이하며 조정
 const CUTS: [Grade, number][] = [['S', 0.8], ['A', 0.4], ['B', 0]]
 
@@ -51,7 +59,11 @@ export function rate(id: number, build: Build, tags: Tags, labels: Labels, picke
   }))
   const must = build.mustHave.includes(id) ? wf * MUST_BONUS : 0
   const syn = ws * Math.min(1, mine.filter((t) => pickedTags.has(t)).length * SYN_PER_TAG)
-  let score = parts.reduce((s, p) => s + p.v, 0) + must + syn
+  const rank = build.stats?.good.indexOf(id) ?? -1
+  const champStat = rank >= 0 ? RANK_TOP - RANK_STEP * rank : build.stats?.bad.includes(id) ? BAD_STAT : 0
+  const tier = build.tiers?.[id]
+  const stat = (w.stat / (w.fit + w.syn)) * ((tier ? TIER_STAT[tier] : 0) + champStat)
+  let score = parts.reduce((s, p) => s + p.v, 0) + must + syn + stat
   const kind = build.id.slice(build.id.indexOf('-') + 1)
   const combo = COMBOS.filter((c) => picked.includes(c.when) && (c.id === id || (c.tag && mine.includes(c.tag))) && (!c.kinds || c.kinds.includes(kind)))
     .map((c) => CUTS.find(([g]) => g === c.min)![1])
@@ -69,13 +81,15 @@ export function rate(id: number, build: Build, tags: Tags, labels: Labels, picke
   const core = t(`${build.name} 핵심`, `Core for ${build.name}`)
   let reason = shown.join(' · ') || (mine[0] ? name(mine[0]) : t('특징 없음', 'Nothing notable'))
   let detail =
-    grade === 'C' ? t('빌드와 반대', 'Against build')
+    grade === 'C' ? (bad.length ? t('빌드와 반대', 'Against build') : t('통계상 약함', 'Weak in stats'))
     : !good.length ? t('빌드와 무관', 'Off-build')
     : grade === 'S' ? core
     : grade === 'A' ? t('빌드에 도움', 'Helps build')
     : t('효과 작음', 'Minor effect')
   if (must) [reason, detail] = [t('필수 증강', 'Must-have'), core]
   else if (lifted) detail = t('고른 증강과 조합', 'Combos with picks')
+  else if (rank >= 0 && grade !== 'C') detail = t(`이 챔피언 통계 ${rank + 1}위`, `#${rank + 1} on this champion`)
+  else if (champStat < 0 && grade !== 'S') detail = t('이 챔피언 통계 하위', 'Poor on this champion')
   else if (syn > Math.max(0, ...parts.map((p) => p.v)) && grade !== 'C') detail = t('고른 증강과 시너지', 'Synergy with picks')
 
   return { id, score, grade, reason, detail }

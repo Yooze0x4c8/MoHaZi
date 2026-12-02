@@ -103,3 +103,20 @@ test('챔피언 규칙: 빼는 증강은 C + 이유, 고른 증강 조합은 등
   assert.equal(rate(3086, sup, t2, labels, [1379]).grade, 'A')
   assert.equal(rate(3086, gp, t2, labels, [1379]).grade, 'B')
 })
+
+test('통계: 챔피언 순위·전체 티어가 같은 태그 점수를 가른다', () => {
+  const meta: Build = { ...gp, style: 'meta', stats: { good: [5], bad: [7] }, tiers: { 8: 'S' } }
+  // 이동 속도(무관, B)도 이 챔피언 통계 1위면 A
+  assert.deepEqual(pick(rate(5, meta, tags, labels)), ['이동 속도', '이 챔피언 통계 1위'])
+  assert.equal(rate(5, meta, tags, labels).grade, 'A')
+  // 같은 태그(탱)라도 통계 하위는 C, 전체 S 티어는 B보다 높은 점수
+  assert.equal(rate(7, meta, tags, labels).grade, 'C')
+  assert.ok(rate(8, meta, tags, labels).score > rate(8, gp, tags, labels).score)
+  // 재미 빌드는 통계 비중이 작다
+  assert.equal(rate(5, { ...meta, style: 'fun' }, tags, labels).grade, 'B')
+})
+
+test('통계: 무관한 증강이 티어 때문에 C면 "빌드와 반대"가 아니라 "통계상 약함"', () => {
+  const r = rate(5, { ...gp, style: 'meta', tiers: { 5: 'C' } }, tags, labels)
+  assert.deepEqual([r.grade, r.detail], ['C', '통계상 약함'])
+})

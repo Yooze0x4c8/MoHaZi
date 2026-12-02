@@ -13,6 +13,7 @@
     "shield": "보호막",
     "heal": "회복",
     "support": "아군 지원",
+    "heal_dmg": "회복 딜",
     "ms": "이동 속도",
     "dash": "돌진",
     "range": "사거리",
@@ -43,6 +44,7 @@
     "shield": "Shield",
     "heal": "Healing",
     "support": "Ally support",
+    "heal_dmg": "Heal-to-damage",
     "ms": "Move speed",
     "dash": "Dash",
     "range": "Range",
@@ -237,6 +239,7 @@
       "shield",
       "heal",
       "support",
+      "heal_dmg",
       "true_dmg",
       "cc"
     ],
@@ -763,7 +766,11 @@
       "item"
     ],
     "2104": [
-      "damage"
+      "damage",
+      "heal_dmg",
+      "heal",
+      "shield",
+      "support"
     ],
     "2107": [
       "damage",
@@ -816,6 +823,7 @@
       "shield",
       "heal",
       "support",
+      "heal_dmg",
       "range"
     ],
     "2135": [
@@ -1007,7 +1015,8 @@
     "3163": [
       "shield",
       "heal",
-      "support"
+      "support",
+      "heal_dmg"
     ],
     "3262": [
       "tank",
